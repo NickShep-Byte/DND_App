@@ -67,7 +67,7 @@ old performance tuning and resolved experimental paths are deliberately omitted.
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
 <meta content="standalone" name="prototype5-build-profile"/>
-<meta name="prototype5-build-version" content="prototype5-v815.656">
+<meta name="prototype5-build-version" content="prototype5-v815.661">
 <meta content="single-file,local-file-compatible,full-catalogue,smoke,storage-diagnostics" name="prototype5-build-capabilities"/>
 <title>prototype5-v815</title>
 
@@ -3583,8 +3583,6 @@ label.feature-item{display:block}
 #edit-modal{
   display: none;
   position: fixed; inset: 0;
-  padding:var(--space-md);
-  overflow:hidden;
   background: rgba(0,0,0,0.8);
   z-index: 500;
   align-items: center;
@@ -4008,18 +4006,17 @@ body{ height: auto; overflow: visible; }
   --canonical-modal-outer-pad: 24px;
   overflow-x: hidden;
   overflow-y: auto;
-  overscroll-behavior: contain;
 }
 .canonical-modal-shell--outer-scroll > :is(.canonical-modal-shell-title,.canonical-modal-shell-body){
   flex: 0 0 auto;
   width: 100%;
 }
+:is(.canonical-modal-shell--standard,.canonical-modal-shell--outer-scroll,.canonical-modal-shell--layer) > .canonical-modal-shell-title{background:var(--surface);}
 .canonical-modal-shell--outer-scroll > .canonical-modal-shell-title{
   position: sticky;
   top: 0;
   z-index: 30;
   padding: var(--canonical-modal-outer-pad) var(--canonical-modal-outer-pad) 3px;
-  background: var(--surface);
 }
 .canonical-modal-shell--outer-scroll > .canonical-modal-shell-body{
   padding: 3px var(--canonical-modal-outer-pad) 3px;
@@ -4237,7 +4234,7 @@ html[data-classic-scrollbar]::-webkit-scrollbar,html[data-classic-scrollbar] *::
 .canonical-dropdown-panel{
   position:fixed;
   top:0;left:0;right:auto;
-  max-height:calc(var(--safe-vh) - 16px);
+  max-height:calc(var(--dialog-vh) - 16px);
   background:var(--surface);
   border:1px solid var(--gold-dim);
   border-radius:var(--radius-md);
@@ -5212,23 +5209,14 @@ body .rest-result-summary__list > li{
 
 
 
-/* v317 viewport-safe dialogs and dropdowns */
-:root{
-  --safe-vw: calc(100vw / var(--zoom, 1));
-  --safe-vh: calc(100vh / var(--zoom, 1));
-}
-
 :is(#dice-roller-overlay,[data-inline-dice-id="dice-roller-overlay"]){
   overflow: hidden !important;
   padding:var(--space-md) !important;
 }
 
-#modal-box{overscroll-behavior:contain;}
-
 /* Canonical modal content owner. The shell's inline padding already provides
    clearance for an overlay scrollbar, so the body does not reserve a second
    strip of content width. */
-#modal-body,
 #modal-body .hp-roll-stage .dr-physical-slider-stack,
 #canonical-item-mechanic-editor [data-captured-state-multiple-settings]{
   width: 100%;
@@ -5285,24 +5273,6 @@ body .rest-result-summary__list > li{
 #edit-modal #modal-body .note-editor__tags{gap:var(--space-xs);min-height:24px;padding:var(--space-xs);background:var(--surface3);border:1px solid var(--border);border-radius:2px}
 
 
-
-/* v327 desktop zoom-aware dialogs */
-@media (min-width: 801px) and (hover: hover) and (pointer: fine){
-  #edit-modal,
-#roster-panel,
-:is(#dice-roller-overlay,[data-inline-dice-id="dice-roller-overlay"]){
-    inset: auto !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: var(--safe-vw) !important;
-    height: var(--safe-vh) !important;
-    min-width: var(--safe-vw) !important;
-    min-height: var(--safe-vh) !important;
-    max-width: var(--safe-vw) !important;
-    max-height: var(--safe-vh) !important;
-  }
-
-}
 
 /* v339 desktop dice: centred, padded, high-res.
    The :is(#dr-dice-row,[data-inline-dice-id="dr-dice-row"])/.dr-die/:is(#dr-die1-2,[data-inline-dice-id="dr-die1-2"])/.dr-die-face/.dice3d-canvas rules from this
@@ -6089,7 +6059,7 @@ body .damage-reduction__controls{justify-content:flex-end}
   overflow: hidden;
 }
 #roster-panel.open, :is(#dice-roller-overlay,[data-inline-dice-id="dice-roller-overlay"]).open,
-#modal-box, #roster-box, :is(#dice-roller-box,[data-inline-dice-id="dice-roller-box"]){
+:is(#dice-roller-box,[data-inline-dice-id="dice-roller-box"]){
   min-width: 0 !important;
   min-height: 0 !important;
   
@@ -6111,13 +6081,11 @@ body .damage-reduction__controls{justify-content:flex-end}
   max-width: calc(var(--dialog-vw) - (var(--dialog-pad) * 2)) !important;
   max-height: calc(var(--dialog-vh) - (var(--dialog-pad) * 2)) !important;
 }
-#roster-box,
 :is(#dice-roller-box,[data-inline-dice-id="dice-roller-box"]),
 .cp-popup{
   overflow: auto !important;
   overscroll-behavior: contain !important;
 }
-#modal-body,
 #dice-roller-body{
   max-width: 100% !important;
   
@@ -7007,6 +6975,8 @@ html body :is(#dice-roller-overlay,[data-inline-dice-id="dice-roller-overlay"]) 
 .canonical-modal-shell{
   display:flex;
   flex-direction:column;
+  min-height:0;
+  overscroll-behavior:contain;
   background:var(--surface);
   --canonical-modal-shell-pad:24px;
 }
@@ -7015,7 +6985,6 @@ html body :is(#dice-roller-overlay,[data-inline-dice-id="dice-roller-overlay"]) 
 .canonical-modal-shell--standard{
   padding:var(--canonical-modal-shell-pad);
   overflow:hidden;
-  overscroll-behavior:contain;
 }
 .canonical-modal-shell--standard > :is(.canonical-modal-shell-title,.canonical-modal-shell-footer){
   position:relative;
@@ -7023,7 +6992,6 @@ html body :is(#dice-roller-overlay,[data-inline-dice-id="dice-roller-overlay"]) 
 }
 .canonical-modal-shell--standard > .canonical-modal-shell-title{
   padding:0 0 var(--dialog-row-gap);
-  background:var(--surface);
 }
 .canonical-modal-shell--standard > .canonical-modal-shell-body{
   flex:1 1 auto;
@@ -7081,7 +7049,6 @@ html body :is(#dice-roller-overlay,[data-inline-dice-id="dice-roller-overlay"]) 
 .canonical-modal-shell--layer > :is(.canonical-modal-shell-title,.canonical-modal-shell-footer){flex:0 0 auto;}
 .canonical-modal-shell--layer > .canonical-modal-shell-title{
   padding:var(--canonical-modal-layer-title-pad);
-  background:var(--surface);
 }
 .canonical-modal-shell--layer > .canonical-modal-shell-body{
   flex:0 1 auto;
@@ -8811,7 +8778,6 @@ body[data-smoke-rendering] [popover]{display:none!important}
 & .row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-md)}
 & .size-value{font-size:24px;font-family:Georgia,serif}
 & .size-value small{font:12px system-ui;color:var(--muted)}
-& .help{color:var(--muted);font-size:11px;margin:9px 0 0}
 & .field+.field{margin-top:15px}
 & .check{display:flex;gap:var(--space-md);align-items:center;margin-top:12px;font-size:12px;font-weight:normal}
 & .direction-row{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:var(--space-md);margin-top:var(--space-md)}
@@ -8820,7 +8786,6 @@ body[data-smoke-rendering] [popover]{display:none!important}
 & .toolbar{display:flex;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px}
 
 & h2{font-family:Georgia,serif;font-size:26px;font-weight:normal;margin:0}
-& .summary{font-size:12px;color:var(--muted)}
 & .segmented{flex-shrink:0}
 & .boards{display:flex;flex-direction:column;flex:1 1 0;min-height:0}
 & .board{display:flex;flex-direction:column;flex:1 1 0;min-width:0;min-height:0;border-radius:0;overflow:hidden;background:transparent;color:var(--text);border:0}
@@ -8848,8 +8813,6 @@ body[data-smoke-rendering] [popover]{display:none!important}
 
 
 & summary{cursor:pointer;font-size:12px;font-weight:700}
-& .notes p{font-size:12px;color:var(--muted);max-width:900px}
-& .notes a{color:var(--accent)}
 
 
 
@@ -9759,7 +9722,7 @@ THE SOFTWARE.
 
 <!-- TOP BAR -->
 <div id="topbar">
-<h1>⚔ PROTOTYPE5 <span class="type--caption">v815.656</span></h1>
+<h1>⚔ PROTOTYPE5 <span class="type--caption">v815.661</span></h1>
 <button id="dm-mode-entry" type="button" class="tb-btn compact-action-btn primary" aria-pressed="false" onclick="return window.DMEncounterModel?.isActive?.() ? window.DMEncounterUI?.exit?.() : window.DMEncounterUI?.enter?.()">DM mode</button>
 <select class="canonical-control--select canonical-control canonical-control--topbar" id="char-select" aria-label="Character" onchange="loadCharacter(this.value)">
 <option value="">— Select Character —</option>
@@ -9771,7 +9734,7 @@ THE SOFTWARE.
 <div class="tb-sep"></div>
 <div id="topbar-file-btns">
 <button class="tb-btn compact-action-btn primary" onclick="openCharacterExportOptions()" title="Export a character or the full roster"><svg class="interface-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l2 2v16H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>Save</button>
-<button class="tb-btn compact-action-btn primary" id="load-file-btn" onclick="loadFromFile(event)" type="button"><svg class="interface-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v3"/><path d="m3 20 2-8h17l-2 8H3Z"/></svg>Load</button>
+<button class="tb-btn compact-action-btn primary" id="load-file-btn" onclick="loadFromFile(event)" type="button" title="Import one or more character JSON files, or one full roster backup"><svg class="interface-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v3"/><path d="m3 20 2-8h17l-2 8H3Z"/></svg>Import</button>
 <button class="tb-btn compact-action-btn primary" onclick="openThemeEditor(this)" title="Application settings"><svg class="interface-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M14 4v6M4 17h2M10 17h10M6 14v6"/></svg>Settings</button>
 <button class="tb-btn icon-control" id="startup-smoke-btn" onclick="window.runSmokeCheckButton && window.runSmokeCheckButton(this)" title="Run smoke checks" aria-label="Run smoke checks"><svg class="interface-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5l-5 9a3 3 0 0 0 2.6 4h8.8a3 3 0 0 0 2.6-4l-5-9V3"/><path d="M7.5 15h9"/></svg></button>
 <button class="tb-btn icon-control" id="storage-diagnostics-btn" onclick="window.openStorageDiagnostics && window.openStorageDiagnostics()" title="Storage diagnostics" aria-label="Storage diagnostics"><svg class="interface-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></button>
@@ -9807,7 +9770,7 @@ THE SOFTWARE.
 <p>Create a character or load saved characters to get started.</p>
 <div class="form-btn-row--inline">
   <button type="button" class="tb-btn primary" onclick="newCharacter(this)">Create character</button>
-  <button type="button" class="tb-btn" onclick="loadFromFile(event)">Load saved characters</button>
+  <button type="button" class="tb-btn" onclick="loadFromFile(event)" title="Import one or more character JSON files, or one full roster backup">Import saved characters</button>
 </div>
 <button type="button" class="tb-btn" onclick="loadCharacter(window.BuildTestCharacterModel.key)">Use build-test character</button>
 </div>
@@ -9982,7 +9945,7 @@ THE SOFTWARE.
 </div>
 <div class="panel-body panel-body--sheet-padded" id="character-feats-body" ></div>
 </div>
-<div class="panel col2 card-stack-section-panel" data-tab="character" id="panel-char-spells" style="display:none">
+<div class="panel col2 card-stack-section-panel" data-tab="character" id="panel-char-spells" tabindex="-1" style="display:none">
 <div class="panel-header card-stack-subheader">Spell Selection</div>
 <div class="panel-body panel-body--sheet-padded" id="character-spells-body" ></div>
 </div>
@@ -17423,7 +17386,7 @@ function _subfeatureGroupMetaForParentName(name) {
     const current=()=>!settled&&actors.isCurrent(capture)&&W.getActionCharacter()===char&&_drOpenOpts===ctx.opts&&_drAttackMultiState===ctx.state&&document.getElementById('dice-roller-overlay')===ctx.overlay&&ctx.overlay?.classList.contains('open')&&ctx.state.results[ctx.index]===ctx.row&&attackOutcomeGuidanceContext(char,ctx.index)?.outcome===ctx.outcome&&JSON.stringify(_drTargetRefForAttack(ctx.index))===target&&JSON.stringify(A(ctx.opts.afterAttackGuidance).find(value=>S(value.id)===S(rule.id)))===signature&&!A(ctx.row.postDamageResults).some(result=>result.key===key);
     if(!current())return false;
     const movement=rule.kind==='teleport',maximum=Number(rule.maxDistance);if(movement&&(!Number.isFinite(maximum)||maximum<=0))return false;
-    const body='<div class="dialog-help">'+_escapeHTML(rule.text)+'</div>'+(movement?window.SpellEffectOptionDialogs.renderOptionField({id:"attack-outcome-distance",label:"Distance (ft) ",type:"number"},''+maximum+'',{native:'wrapped',attributes:'min="0" max="'+maximum+'"'}):'')+(rule.trigger==='reducedToZero'?'<div class="dialog-help">'+_escapeHTML(rule.qualification)+'</div>':(window.SpellEffectOptionDialogs.renderOptionField({id:"attack-outcome-qualified",type:"checkbox",label:rule.qualification},null)));
+    const body=(movement?window.SpellEffectOptionDialogs.renderOptionField({id:"attack-outcome-distance",label:"Distance (ft) ",type:"number"},''+maximum+'',{attributes:'min="0" max="'+maximum+'"',help:rule.text}):'<div class="dialog-help">'+_escapeHTML(rule.text)+'</div>')+(rule.trigger==='reducedToZero'?'<div class="dialog-help">'+_escapeHTML(rule.qualification)+'</div>':(window.SpellEffectOptionDialogs.renderOptionField({id:"attack-outcome-qualified",type:"checkbox",label:rule.qualification},null)));
     openModal(rule.label,body,save=()=>{
       if(_modalSave!==save||!document.getElementById('edit-modal')?.classList.contains('open')||!current()||rule.trigger!=='reducedToZero'&&!document.getElementById('attack-outcome-qualified')?.checked||rule.trigger==='reducedToZero'&&(!W.CombatTurnMode?.isCurrentTurn(char)||char.combat?.turnMode?.phase!=='active'||ctx.row.damageResolved!==true))return false;
       const raw=document.getElementById('attack-outcome-distance')?.value,distance=movement?Number(raw):null;
@@ -17516,7 +17479,7 @@ function _subfeatureGroupMetaForParentName(name) {
       if(rule.consequence.qualification)profile.qualification={mode:'acknowledge',text:S(rule.consequence.qualification)};if(externalDamage)profile.qualification={mode:'acknowledge',text:S(rule.consequence.externalDamageQualification)};
       return owner.openTargets(char,{name:rule.sourceLabel,featureId:rule.sourceId},{targetSave:profile,label:rule.label,targetRef:captured.targetRef,allowAdditionalTargets:false,isCurrent:current,beforeResolve:(passed,ref)=>{if(passed&&!rule.consequence.targetSave||!current()||!qualified(ref))return false;if(rule.consequence.oncePerTurn&&!turn.recordTrigger(char,key,turnRef,1))return false;return true;},...(rule.consequence.instantaneous?{applyBranch:()=>null}:{}),onResolve:(passed,ref,stored)=>{if(stored&&rule.consequence.replaceSameSourceTarget===true){const ids=A(rule.consequence.effects).map(effect=>S(effect.effectId)).filter(Boolean);A(W.getActiveEffectInstances?.(char)).filter(inst=>S(inst.targetRef?.scope)===S(ref.scope)&&S(inst.targetRef?.key)===S(ref.key)&&A(inst.sources).some(source=>{const row=W.resolveActiveEffectSourceRow?.(char,source)||source.row;return row&&row!==stored&&S(row.sourceId)===rule.sourceId&&A(row.grants).some(grant=>ids.includes(S(grant.effectId)));})).forEach(inst=>W._removeActiveEffectInstance?.(inst.id,null,{char,refresh:false,save:false,enrich:false}));}resolved=true;_drUpsertAttackPostDamageResult(captured.row,{key,sourceId:rule.sourceId,label:rule.label,text:rule.text,targetRef:ref,turnRef,stored:!!stored});_drRenderAttackPostDamageResults(captured.index);_refreshRollOptionGroups('damage');return true;}});
     };
-    if(rule.consequence.oncePerTurn&&!own){openModal(rule.label,'<div class="dialog-help">Record the round and creature whose turn this attack occurred on.</div>'+window.SpellEffectOptionDialogs.renderOptionField({id:"post-damage-feat-turn-ref",label:"Turn reference",type:"text"},null,{native:"bare",labelFor:false,attributes:"placeholder=\"Round 2 · Goblin turn\""}),()=>{if(!current())return false;const value=S(document.getElementById('post-damage-feat-turn-ref')?.value).toLowerCase().replace(/\s+/g,' ');if(!value)return false;turnRef='table:'+value;closeModal();return open();},{stackAboveDiceRoller:true});return true;}
+    if(rule.consequence.oncePerTurn&&!own){openModal(rule.label,window.SpellEffectOptionDialogs.renderOptionField({id:"post-damage-feat-turn-ref",label:"Turn reference",type:"text"},null,{attributes:"placeholder=\"Round 2 · Goblin turn\"",help:"Record the round and creature whose turn this attack occurred on."}),()=>{if(!current())return false;const value=S(document.getElementById('post-damage-feat-turn-ref')?.value).toLowerCase().replace(/\s+/g,' ');if(!value)return false;turnRef='table:'+value;closeModal();return open();},{stackAboveDiceRoller:true});return true;}
     if(!current())return false;
     if(rule.consequence.requiresPositiveDamage)return _drSettleDirectTargetDamage(captured.opts,captured.index,(receipt,producerCurrent)=>{if(!current())return false;if(receipt?.external===true){if(!S(rule.consequence.externalDamageQualification))return false;externalDamage=true;const externalRecipient=W.activeEffectSplitTables.targetActor(char,captured.targetRef);damageCurrent=()=>W.activeEffectSplitTables.targetActor(char,captured.targetRef)===externalRecipient&&(typeof producerCurrent!=='function'||producerCurrent());return open();}if(typeof producerCurrent!=='function'||!producerCurrent()||!(Number(receipt?.damage)>0)||JSON.stringify(receipt.targetRef)!==target)return false;damageCurrent=()=>producerCurrent()&&Number(receipt.damage)>0;return open();})!==false;
     return open();
@@ -17704,7 +17667,7 @@ if(action?.recoveryEvent?.operation==='createEffect')return openDeathEffect(char
     const victimOptions={allowSelf:false,...(restorePool?{includeRoster:true,requireName:true}:{})};
     const victimPicker=pinnedEvent?'':tables.targetPickerHtml(char,'source-recovery-victim',null,'Triggering creature',victimOptions),recipientPicker=cfg.recipientChoice?tables.targetPickerHtml(char,'source-recovery-recipient',{scope:'self',key:'self',label:'Self'},'Healing recipient',{allowSelf:true}):'';
     const spellOptions=cfg.amount?.mode==='spellLevel'&&typeof workbookSpellCatalog==='function'?Object.values(workbookSpellCatalog()).filter(row=>Number(row.level)>0&&S(row.id)).map(row=>[S(row.id),S(row.name)]):[];
-    const bodyHtml='<div class="dialog-help">'+recoveryEscape(action.note||feature.description||'')+'</div>'+renderField({id:"source-recovery-event",label:"Recorded event ",options:[["table","Resolve an event from the table"],...(pinnedEvent?[pinnedEvent]:native).map(event=>[S(event.id),S(event.label+' · '+(event.event==='creature-death'?'actual death':'reduced to 0 HP'))])]},null,{native:'wrapped',attributes:pinnedEvent?' disabled':''})+ '<div class="dialog-help">A recorded reduction to 0 HP does not establish death. Native event facts are retained; range, hostility and visibility remain table facts.</div>'+victimPicker+renderField({id:"source-recovery-reference",label:"Table event reference ",type:"text",placeholder:"Unique event, e.g. round 2 \u00b7 ogre defeated"},'',{native:'wrapped'})+(cfg.hostile?renderField({id:"source-recovery-hostile",label:"Triggering creature ",options:[["","Choose relationship"],["yes","Hostile / enemy"],["no","Not hostile"]]},null,{native:'wrapped'}):'')+(cfg.maximumDistance?canonicalNumberStepperHtml('source-recovery-distance','',0,null,false,'',{label:'Triggering creature distance',step:restorePool?'any':1,fieldPresentation:{label:"Distance from me (ft) ",native:'wrapped'}}):'')+(cfg.visible?renderField({id:"source-recovery-visible",label:"Triggering creature visibility ",options:[["","Choose visibility"],["yes",restorePool?"I saw it die and had a free hand":"I can see it"],["no","I cannot see it"]]},null,{native:'wrapped'}):'')+(A(cfg.excludedTypes).length?renderField({id:"source-recovery-type",label:"Creature type ",options:[["","Choose if not recorded"],"aberration","beast","celestial","construct","dragon","elemental","fey","fiend","giant","humanoid","monstrosity","ooze","plant","undead"]},null,{native:'wrapped'}):'')+(cfg.amount?.mode==='spellLevel'?renderField({id:"source-recovery-spell",label:"Spell source ",options:[["","Choose if not recorded"],...spellOptions]},null,{native:'wrapped'})+canonicalNumberStepperHtml('source-recovery-level','',1,9,false,'',{label:'Spell cast level',fieldPresentation:{label:"Cast level ",native:'wrapped'}}):'')+(cfg.amount?.mode==='hitDice'?canonicalNumberStepperHtml('source-recovery-hit-dice','',1,null,false,'',{label:'Number of Hit Dice',fieldPresentation:{label:"Enemy’s number of Hit Dice ",native:'wrapped'}}):'')+(cfg.once&&(cfg.once==='turn'?!initialTurn:!enabled)?renderField({id:"source-recovery-turn",label:(cfg.once==='own-turn-cycle'?'My most recent turn reference':'Current turn reference')+' ',type:"text",placeholder:"Round 2 \u00b7 creature turn"},'',{native:'wrapped'}):'')+(cfg.operation==='tempHp'&&Number(char.hp?.temp)>0?renderField({id:"source-recovery-temp-choice",label:"Temporary HP choice ",options:[["","Choose how to resolve this grant"],["replace","Use the new grant and replace current temporary HP"],["keep","Keep current "+S(char.hp.temp)+" temporary HP"]]},null,{native:'wrapped'}):'')+recipientPicker+(cfg.recipientChoice?canonicalNumberStepperHtml('source-recovery-recipient-distance','',0,null,false,'',{label:'Healing recipient distance',fieldPresentation:{label:"Recipient distance from me (ft; self needs no distance) ",native:'wrapped'}})+'<div class="dialog-help">Choose yourself or one creature within 60 feet. External recipients resolve healing at the table.</div>':'');
+    const bodyHtml='<div class="dialog-help">'+recoveryEscape(action.note||feature.description||'')+'</div>'+renderField({id:"source-recovery-event",label:"Recorded event ",options:[["table","Resolve an event from the table"],...(pinnedEvent?[pinnedEvent]:native).map(event=>[S(event.id),S(event.label+' · '+(event.event==='creature-death'?'actual death':'reduced to 0 HP'))])]},null,{attributes:pinnedEvent?' disabled':'',help:'A recorded reduction to 0 HP does not establish death. Native event facts are retained; range, hostility and visibility remain table facts.'})+victimPicker+renderField({id:"source-recovery-reference",label:"Table event reference ",type:"text",placeholder:"Unique event, e.g. round 2 \u00b7 ogre defeated"},'',{native:'wrapped'})+(cfg.hostile?renderField({id:"source-recovery-hostile",label:"Triggering creature ",options:[["","Choose relationship"],["yes","Hostile / enemy"],["no","Not hostile"]]},null,{native:'wrapped'}):'')+(cfg.maximumDistance?canonicalNumberStepperHtml('source-recovery-distance','',0,null,false,'',{label:'Triggering creature distance',step:restorePool?'any':1,fieldPresentation:{label:"Distance from me (ft) ",native:'wrapped'}}):'')+(cfg.visible?renderField({id:"source-recovery-visible",label:"Triggering creature visibility ",options:[["","Choose visibility"],["yes",restorePool?"I saw it die and had a free hand":"I can see it"],["no","I cannot see it"]]},null,{native:'wrapped'}):'')+(A(cfg.excludedTypes).length?renderField({id:"source-recovery-type",label:"Creature type ",options:[["","Choose if not recorded"],"aberration","beast","celestial","construct","dragon","elemental","fey","fiend","giant","humanoid","monstrosity","ooze","plant","undead"]},null,{native:'wrapped'}):'')+(cfg.amount?.mode==='spellLevel'?renderField({id:"source-recovery-spell",label:"Spell source ",options:[["","Choose if not recorded"],...spellOptions]},null,{native:'wrapped'})+canonicalNumberStepperHtml('source-recovery-level','',1,9,false,'',{label:'Spell cast level',fieldPresentation:{label:"Cast level ",native:'wrapped'}}):'')+(cfg.amount?.mode==='hitDice'?canonicalNumberStepperHtml('source-recovery-hit-dice','',1,null,false,'',{label:'Number of Hit Dice',fieldPresentation:{label:"Enemy’s number of Hit Dice ",native:'wrapped'}}):'')+(cfg.once&&(cfg.once==='turn'?!initialTurn:!enabled)?renderField({id:"source-recovery-turn",label:(cfg.once==='own-turn-cycle'?'My most recent turn reference':'Current turn reference')+' ',type:"text",placeholder:"Round 2 \u00b7 creature turn"},'',{native:'wrapped'}):'')+(cfg.operation==='tempHp'&&Number(char.hp?.temp)>0?renderField({id:"source-recovery-temp-choice",label:"Temporary HP choice ",options:[["","Choose how to resolve this grant"],["replace","Use the new grant and replace current temporary HP"],["keep","Keep current "+S(char.hp.temp)+" temporary HP"]]},null,{native:'wrapped'}):'')+recipientPicker+(cfg.recipientChoice?canonicalNumberStepperHtml('source-recovery-recipient-distance','',0,null,false,'',{label:'Healing recipient distance',fieldPresentation:{label:"Recipient distance from me (ft; self needs no distance) ",native:'wrapped'}})+'<div class="dialog-help">Choose yourself or one creature within 60 feet. External recipients resolve healing at the table.</div>':'');
     let save;
     openModal(label,bodyHtml,save=()=>{
       if(_modalSave!==save||!current()||pending)return false;
@@ -27190,7 +27153,7 @@ var ControlledCreatureModel = ((typeof window !== 'undefined') ? window : global
     const speed=()=>{const walk=typeof W.charSpeed==='function'?Number(W.charSpeed(actor)):Number(model.characterStat(actor)?.speed?.walk);return Math.max(0,Number.isFinite(walk)?walk:0)*Number(cfg.emptyMovement.speedMultiplier);};
     const rowHtml=n=>'<div data-controlled-choice-candidate="'+n+'">'+tables.targetPickerHtml(actor,'controlled-choice-'+n,null,'Creature '+(n+1),{allowSelf:true})+'<button type="button" class="tb-btn danger" data-controlled-choice-remove="'+n+'">Remove Creature</button></div>';
     const add=()=>{if(!current()||selectionStarted)return false;const host=document.getElementById('controlled-choice-candidates');if(!host)return false;host.insertAdjacentHTML('beforeend',rowHtml(serial++));host.querySelectorAll('[data-controlled-choice-remove]').forEach(button=>{button.onclick=()=>{if(current()&&!selectionStarted)button.closest('[data-controlled-choice-candidate]')?.remove();};});return true;};
-    actors.run(actor,()=>openModal(label,("<div class=\"dialog-help\">List every creature within "+(Number(cfg.range))+" ft, including eligible allies and the summoner. Each listed creature has an equal chance of receiving the attack.</div><div id=\"controlled-choice-candidates\"></div><button type=\"button\" class=\"tb-btn\" id=\"controlled-choice-add\">+ Add Creature</button>"+window.SpellEffectOptionDialogs.renderOptionField({id:"controlled-choice-complete",type:"checkbox",label:`This is the complete list of creatures within ${Number(cfg.range)} ft.`},null)+window.SpellEffectOptionDialogs.renderOptionField({id:"controlled-choice-empty",type:"checkbox",label:`No creatures are within ${Number(cfg.range)} ft.`},null)+"<div id=\"controlled-choice-movement\" hidden>"+(tables.targetPickerHtml(actor,'controlled-choice-enemy',null,'Visible enemy',{allowSelf:false}))+(window.SpellEffectOptionDialogs.renderOptionField({id:"controlled-choice-distance",label:"Distance moved (ft) ",type:"number"},'0',{native:'wrapped',attributes:'min="0" max="'+speed()+'"'}))+window.SpellEffectOptionDialogs.renderOptionField({id:"controlled-choice-movement-qualified",type:"checkbox",label:"Move toward this visible enemy without provoking opportunity attacks."},null)+"<div class=\"dialog-help\">Up to "+(speed())+" ft (half current speed). Resolve position at the table; this Reaction does not spend normal turn movement.</div></div>"),save=()=>{
+    actors.run(actor,()=>openModal(label,("<div class=\"dialog-help\">List every creature within "+(Number(cfg.range))+" ft, including eligible allies and the summoner. Each listed creature has an equal chance of receiving the attack.</div><div id=\"controlled-choice-candidates\"></div><button type=\"button\" class=\"tb-btn\" id=\"controlled-choice-add\">+ Add Creature</button>"+window.SpellEffectOptionDialogs.renderOptionField({id:"controlled-choice-complete",type:"checkbox",label:`This is the complete list of creatures within ${Number(cfg.range)} ft.`},null)+window.SpellEffectOptionDialogs.renderOptionField({id:"controlled-choice-empty",type:"checkbox",label:`No creatures are within ${Number(cfg.range)} ft.`},null)+"<div id=\"controlled-choice-movement\" hidden>"+(tables.targetPickerHtml(actor,'controlled-choice-enemy',null,'Visible enemy',{allowSelf:false}))+(window.SpellEffectOptionDialogs.renderOptionField({id:"controlled-choice-distance",label:"Distance moved (ft) ",type:"number"},'0',{attributes:'min="0" max="'+speed()+'"',help:'Up to '+speed()+' ft (half current speed). Resolve position at the table; this Reaction does not spend normal turn movement.'}))+window.SpellEffectOptionDialogs.renderOptionField({id:"controlled-choice-movement-qualified",type:"checkbox",label:"Move toward this visible enemy without provoking opportunity attacks."},null)+"</div>"),save=()=>{
       if(_modalSave!==save||!document.getElementById('edit-modal')?.classList.contains('open')||!current()||selectionStarted)return false;
       if(document.getElementById('controlled-choice-empty')?.checked){
         if(!document.getElementById('controlled-choice-movement-qualified')?.checked)return false;
@@ -28693,7 +28656,7 @@ const targets=window.activeEffectSplitTables;if(!targets)return false;
   const qualification=sourceRequirement?.trigger==='reducedToZero'?'Choose a creature within Bite reach after the optional Rampage movement.':sourceRequirement?'This is the same '+String(sourceRequirement.targetCondition||'')+' creature from the qualified hit this turn, and it is within reach.':String(action.targetSave?.qualification?.text||'This creature is within this attack’s reach.');
   if(containment&&window.CombatTurnMode?.containmentAvailability(actor,containment).ok!==true)return false;
   const movement=action.movementBeforeAttack?.schema==='sourceMovement.v1'?action.movementBeforeAttack:null;
-  const body=(movement?renderField({id:"controlled-action-movement",label:"Rampage movement (ft)",type:"number"},'0',{native:'wrapped',attributes:'min="0" step="5"'})+ '<div class="dialog-help">Move up to half current speed before Bite. Terrain and movement restrictions apply. Movement and Bite commit together when the attack is rolled.</div>':'')+targets.targetPickerHtml(targetActor,'controlled-action-target',null,'Creature',{allowSelf})+'<div class="dialog-help">'+_ccEsc(qualification)+'</div>'+(containment?renderField({id:"controlled-action-target-size",label:"Untracked target size",type:"select",options:[['','Use tracked creature size'],...['Tiny','Small','Medium','Large','Huge','Gargantuan'].map(size=>[size,size])]},null,{native:'wrapped'})+ '<div class="dialog-help">The target must be this source’s Bite-grappled creature and '+_ccEsc(containment.containment.maximumSize)+' or smaller. Choose a size only for an untracked target.</div>':'');
+  const body=(movement?renderField({id:"controlled-action-movement",label:"Rampage movement (ft)",type:"number"},'0',{attributes:'min="0" step="5"',help:'Move up to half current speed before Bite. Terrain and movement restrictions apply. Movement and Bite commit together when the attack is rolled.'}):'')+targets.targetPickerHtml(targetActor,'controlled-action-target',null,'Creature',{allowSelf})+'<div class="dialog-help">'+_ccEsc(qualification)+'</div>'+(containment?renderField({id:"controlled-action-target-size",label:"Untracked target size",type:"select",options:[['','Use tracked creature size'],...['Tiny','Small','Medium','Large','Huge','Gargantuan'].map(size=>[size,size])]},null,{help:'The target must be this source’s Bite-grappled creature and '+S(containment.containment.maximumSize)+' or smaller. Choose a size only for an untracked target.'}):'');
   window.CharacterActorContext.run(actor,()=>openModal((action.name||'Attack')+' — Target',body,()=>{
     if(!current())return false;
     const ref=targets.targetFromPicker(targetActor,'controlled-action-target',null,{allowSelf});if(!ref?.key||!allowSelf&&ref.scope==='self')return false;
@@ -31972,7 +31935,7 @@ function openBarter(existingSession) {
     }
   },{shellMode:'wide',saveLabel:'Buy'});
   const sb = document.getElementById('modal-save-btn');
-  if (sb) sb.hidden = true;
+  setCanonicalModalPrimaryAction(sb,{hidden:true});
 
   {
     const cartEl = document.getElementById('barter-cart-v716');
@@ -32119,7 +32082,7 @@ function openBarter(existingSession) {
         document.getElementById('barter-'+mode+'-tab')?.setAttribute('aria-pressed',String(currentMode()===mode));
       });
       if (pickerBtn) pickerBtn.textContent = currentMode() === 'sell' ? 'Add inventory item' : 'Add equipment';
-      if (sb) sb.textContent = currentMode() === 'sell' ? 'Sell' : 'Buy';
+      setCanonicalModalPrimaryAction(sb,{label:currentMode() === 'sell' ? 'Sell' : 'Buy'});
       renderCart();
     };
     const buyTab = document.getElementById('barter-buy-tab'), sellTab = document.getElementById('barter-sell-tab');
@@ -32137,7 +32100,7 @@ function openBarter(existingSession) {
       const valuationGp = barterCartValueGp();
       const resultRow=(label,value,after=false)=>`<div class="${after?'type--followup split-action-line section-divider--solid':'split-action-line type--section-lead'}"><span class="type--supporting">${label}</span><span>${value}</span></div>`;
       const valuationLine=resultRow('Item value:',canonicalEquipmentValueText(valuationGp)+' GP');
-      if (sb) sb.hidden = true;
+      setCanonicalModalPrimaryAction(sb,{hidden:true});
       if (!costCp) {
         out.innerHTML = '<span class="type--ink-muted type--supporting-italic" >Enter the asking price in any combination of coins…</span>';
         lastPlan = null;
@@ -32160,7 +32123,7 @@ function openBarter(existingSession) {
           +(plan.overCp?resultRow('Change:',`${_fmtCoins(plan.change)} (${gpParen(plan.overCp)})`):'')
           +resultRow('After:',_fmtCoins(plan.after),true);
       out.innerHTML=`<div class="barter-dialog__result-heading type--heading type--section-lead">${selling?'SELL VALUE':'CAN AFFORD'}</div>${valuationLine}${payments}`;
-      if (sb) sb.hidden = !cartCount;
+      setCanonicalModalPrimaryAction(sb,{hidden:!cartCount});
     };
 
     const renderRows = () => {
@@ -38588,7 +38551,7 @@ function _openControlledSourceSpellCastFlow(sp, castLevel, castOpt) {
   const buttonLabel = String(controlUi.buttonLabel || 'Create');
   try {
     window.__pendingControlledSourceSpellCast = {sp:sourceSpell, castLevel, sourceId, forms:forms.slice(), nameFactKey, castOpt,actorContext};
-    openModal(title, '<div class="dialog-help">' + _ccEsc(prompt) + '</div>'+window.SpellEffectOptionDialogs.renderOptionField({id:"controlled-source-cast-form",label:fieldLabel,type:"select",options},null,{attributes:"onchange=\"window._renderControlledSourceCastChoices()\""})+'<div id="controlled-source-cast-choices">' + _controlledSourceCastChoiceHtml(forms[0],grant,castChar) + '</div>' + nameHtml + '<div id="controlled-source-creation-control">'+_controlledSourceCreationControlHtml(castChar,grant,castLevel,forms[0])+'</div>' + ownedModalActionRowHtml('<button class="tb-btn" onclick="closeModal()">Cancel</button><button class="tb-btn primary" onclick="window._confirmControlledSourceSpellCast()">' + _ccEsc(buttonLabel) + '</button>'), () => _confirmControlledSourceSpellCast());
+    openModal(title, window.SpellEffectOptionDialogs.renderOptionField({id:"controlled-source-cast-form",label:fieldLabel,type:"select",options},null,{attributes:"onchange=\"window._renderControlledSourceCastChoices()\"",help:prompt})+'<div id="controlled-source-cast-choices">' + _controlledSourceCastChoiceHtml(forms[0],grant,castChar) + '</div>' + nameHtml + '<div id="controlled-source-creation-control">'+_controlledSourceCreationControlHtml(castChar,grant,castLevel,forms[0])+'</div>' + ownedModalActionRowHtml('<button class="tb-btn" onclick="closeModal()">Cancel</button><button class="tb-btn primary" onclick="window._confirmControlledSourceSpellCast()">' + _ccEsc(buttonLabel) + '</button>'), () => _confirmControlledSourceSpellCast());
     window.__pendingControlledSourceSpellCast.formControl=document.getElementById('controlled-source-cast-form');_controlledSourceCaptureChoiceControls(window.__pendingControlledSourceSpellCast,_controlledSourceCastChoices(forms[0],grant,castChar));
     const modeControl=document.getElementById('controlled-source-cast-mode');if(modeControl)modeControl.onchange=_renderControlledSourceCreationControl;
     if (window.CDD && typeof CDD.initAll === 'function') setTimeout(() => CDD.initAll(document.getElementById('modal-body')), 0);
@@ -49682,6 +49645,7 @@ function renderCharacterTab(char,renderOptions={}) {
     autoProficiencyNote(label, (cats || []).map(cat => ARMOUR_PROF_LABELS[cat] || cat).filter(Boolean));
 
   const availableClassNames = classOptionsForSelection('', char.classes || []);
+  const spellcasterClasses = _validSpellcasterClasses(char);
   const inlineClassRows = (char.classes && char.classes.length)
     ? char.classes.map(c => _mcRowHtml(c, char.classes)).join('')
     : dialogEmptyStateHtml('No classes — click below to add one.');
@@ -49695,6 +49659,7 @@ function renderCharacterTab(char,renderOptions={}) {
         <button type="button" class="tb-btn primary compact-action-btn" onclick="addClassRow()" ${availableClassNames.length?'':'disabled aria-disabled="true"'} >${availableClassNames.length?'+ Add Class':'All Classes Added'}</button>
         <div><button type="button" class="tb-btn compact-action-btn" onclick="window.openClassAdvancementManualException()">Manual Exception</button></div><div></div><div></div>
       </div>
+      ${spellcasterClasses.some(row => row.class === 'Wizard') ? '<a class="tb-btn compact-action-btn type--followup" href="#panel-char-spells">Spell Selection</a>' : ''}
       <div id="mc-prerequisite-status" role="status" aria-live="polite"></div>
       ${classAdvancementExceptionHistoryHtml(char)}
     </div>`;
@@ -49835,7 +49800,6 @@ function renderCharacterTab(char,renderOptions={}) {
   // owned by their source systems and are not counted here.
   const spellPrune = (typeof _pruneInvalidCharacterSpellSelections === 'function') ? _pruneInvalidCharacterSpellSelections(char) : {removed:0};
   if (spellPrune.removed && typeof saveRoster === 'function') saveRoster();
-  const spellcasterClasses = (typeof _validSpellcasterClasses === 'function') ? _validSpellcasterClasses(char) : [];
   let spellSelectionHtml = '';
   if (spellcasterClasses.length) {
     const unassigned = [];
@@ -55199,6 +55163,7 @@ function onFileLoad(e) {
           if (data.roster != null) {
             if(files.length>1)throw new Error('Select a full roster backup on its own.');
             if (!data.roster || typeof data.roster !== 'object' || Array.isArray(data.roster)) throw new Error('Roster payload must be an object.');
+            if(window.BuildTestCharacterModel&&Object.entries(data.roster).some(([key,character])=>window.BuildTestCharacterModel.isTest(key,character)))throw new Error('Runtime test characters cannot be imported as saved characters.');
             replaceRoster=true;
             stagedRoster = window.BuildTestCharacterModel ? window.BuildTestCharacterModel.withoutTests(data.roster) : data.roster;
             const keys = Object.keys(stagedRoster);
@@ -55215,6 +55180,7 @@ function onFileLoad(e) {
             if (!String(data.name || '').trim()) throw new Error('Single-character payload requires a character name.');
             const key = _characterIdentityIsValid(data.characterId) ? _characterIdentityText(data.characterId) : '';
             if (!key) throw new Error('Single-character payload requires a valid character ID.');
+            if(window.BuildTestCharacterModel?.isTest?.(key,data))throw new Error('Runtime test characters cannot be imported as saved characters.');
             assertCanonicalStoredCharacter(data,key);
             if(importedIds.has(key))throw new Error('More than one selected file has character ID '+key+'.');
             importedIds.add(key);
@@ -56585,7 +56551,7 @@ function loadDefaultRoster() {
 const BUILD_TEST_CHARACTER_KEY = 'char-build-test-v814-623';
 const BUILD_TEST_CHARACTER_FLAG = '_runtimeBuildTestCharacter';
 const BuildTestCharacterModel = (() => {
-  const VERSION = 'prototype5-v815.656';
+  const VERSION = 'prototype5-v815.661';
   const PROFILE_LIMITS = Object.freeze({classes:5,featureRows:8,totalClassLevels:20});
   function freezeProfile(value) {
     if (!value || typeof value !== 'object' || Object.isFrozen(value)) return value;
@@ -56593,7 +56559,7 @@ const BuildTestCharacterModel = (() => {
     return Object.freeze(value);
   }
   // Authored review marker: update this profile for the current cases before advancing its name.
-  const RECENT_SAMPLE_PROFILE = freezeProfile({"name":"v815.656 \u00b7 Combat Trigger QA","player":"Build Test","race":"Human","subrace":"","background":"","alignment":"Neutral","classes":[{"class":"Monk","subclass":"","level":2},{"class":"Wizard","subclass":"School of Evocation","level":14},{"class":"Cleric","subclass":"War Domain","level":1}],"abilities":{"STR":10,"DEX":14,"CON":14,"INT":18,"WIS":16,"CHA":10},"hp":{"current":63,"max":63,"temp":0},"spells":[{"spellId":"spell:burning-hands","name":"Burning Hands","castingClass":"Wizard","prepared":true}],"equipment":[{"name":"Dagger","qty":1,"sourceItemId":"equipment:dagger"}],"feats":[],"invocations":[],"featureGrantChoices":{},"startingFeatureResources":[],"startingFeatureStates":[],"spentSpellSlotLevels":[],"readyFeatureIds":[],"featureGroups":{},"coverage":[{"id":"attack-action-followups","featureIds":["c35093f068ff665b7edf1b430be78f66","29c19eb71b190c4b37990d83314691c5"],"equipment":["Dagger"],"instructions":"In Turn Mode take the Attack action with the dagger or an unarmed strike. In Bonus Actions try Flurry of Blows. On another turn try one War Priest attack after taking the Attack action."},{"id":"overchannel-backlash","featureIds":["ad5c3db8062997768fb4a3c3a2ea88a2"],"spells":["Burning Hands"],"castLevels":[1],"instructions":"Cast Burning Hands with Overchannel twice, resolving the first cast before casting again. Resolve Casting Damage is usable while the second cast has pending backlash."}],"purpose":"Verify combat follow-ups and casting backlash through their native triggers.","instructions":"The Combat and Features views reflect when a follow-up can be used. Use the equipped dagger or an unarmed strike for Attack action checks.","featureChoiceIds":{}});
+  const RECENT_SAMPLE_PROFILE = freezeProfile({"name":"v815.661 \u00b7 Combat Trigger QA","player":"Build Test","race":"Human","subrace":"","background":"","alignment":"Neutral","classes":[{"class":"Monk","subclass":"","level":2},{"class":"Wizard","subclass":"School of Evocation","level":14},{"class":"Cleric","subclass":"War Domain","level":1}],"abilities":{"STR":10,"DEX":14,"CON":14,"INT":18,"WIS":16,"CHA":10},"hp":{"current":63,"max":63,"temp":0},"spells":[{"spellId":"spell:burning-hands","name":"Burning Hands","castingClass":"Wizard","prepared":true}],"equipment":[{"name":"Dagger","qty":1,"sourceItemId":"equipment:dagger"}],"feats":[],"invocations":[],"featureGrantChoices":{},"startingFeatureResources":[],"startingFeatureStates":[],"spentSpellSlotLevels":[],"readyFeatureIds":[],"featureGroups":{},"coverage":[{"id":"attack-action-followups","featureIds":["c35093f068ff665b7edf1b430be78f66","29c19eb71b190c4b37990d83314691c5"],"equipment":["Dagger"],"instructions":"In Turn Mode take the Attack action with the dagger or an unarmed strike. In Bonus Actions try Flurry of Blows. On another turn try one War Priest attack after taking the Attack action."},{"id":"overchannel-backlash","featureIds":["ad5c3db8062997768fb4a3c3a2ea88a2"],"spells":["Burning Hands"],"castLevels":[1],"instructions":"Cast Burning Hands with Overchannel twice, resolving the first cast before casting again. Resolve Casting Damage is usable while the second cast has pending backlash."}],"purpose":"Verify combat follow-ups and casting backlash through their native triggers.","instructions":"The Combat and Features views reflect when a follow-up can be used. Use the equipped dagger or an unarmed strike for Attack action checks.","featureChoiceIds":{}});
   const FEATURE_GROUPS = RECENT_SAMPLE_PROFILE.featureGroups;
   const FEATURE_IDS = Object.freeze(Object.values(FEATURE_GROUPS).reduce((all, rows) => all.concat(rows), []));
   const TEST_KEY_PREFIX = 'char-build-test-';
@@ -57520,6 +57486,14 @@ window.CanonicalModalLayerFocus = {
   }
 };
 
+function setCanonicalModalPrimaryAction(button,state){
+  if(!button||!state)return false;
+  if('disabled' in state)window.CanonicalControls.setDisabledState(button,!!state.disabled);
+  if('label' in state)button.textContent=state.label;
+  if('hidden' in state)button.hidden=!!state.hidden;
+  return true;
+}
+
 function openModal(title, bodyHtml, onSave, options) {
   if(!_smokeRenderAllowed('dom'))return false;
   options=options||{};
@@ -57547,7 +57521,7 @@ function openModal(title, bodyHtml, onSave, options) {
   if (modalBody) modalBody.classList.remove('canonical-config-flow');
   if (modalBox) {
     modalBox.removeAttribute('data-canonical-item-mechanic-editor-root');
-    modalBox.classList.remove('canonical-inventory-editor','canonical-inventory-item-editor','canonical-inventory-effect-editor','equipment-register-modal','captured-state-modal','barter-modal','turn-mode-modal');
+    modalBox.classList.remove('canonical-inventory-editor','canonical-inventory-item-editor','canonical-inventory-effect-editor','turn-mode-modal');
   }
   const sb = document.getElementById('modal-save-btn');
   const footerRow=modalBox?.querySelector(':scope>.canonical-modal-shell-footer')||null;
@@ -57565,7 +57539,6 @@ function openModal(title, bodyHtml, onSave, options) {
   upgradeCanonicalDialogSteppers(modalBody);
   wireCanonicalDialogTextFields(modalBody);
   if (typeof window._syncWeaponRangeThrownLabel === 'function'){if(window.__smokeRenderingState)window._syncWeaponRangeThrownLabel();else setTimeout(window._syncWeaponRangeThrownLabel, 0);}
-  if (modalBox && titleText === 'Barter') modalBox.classList.add('barter-modal');
   _modalSave = onSave;
 
   const levelUpHpOwnsActions = /Level-Up HP/i.test(titleText) && !!(modalBody && modalBody.querySelector('button[onclick*="_rollAllHpLevelDice"], .hp-level-row'));
@@ -57589,12 +57562,10 @@ function openModal(title, bodyHtml, onSave, options) {
     };
   }
   if (sb) {
-    window.CanonicalControls.setDisabledState(sb, false);
+    setCanonicalModalPrimaryAction(sb,{disabled:false,label:options.saveLabel||'Save',hidden:!!options.closeOnly});
     sb.classList.remove('primary','safe','danger','borderless','accent-half');
     sb.classList.add(saveTone);
     sb.style.display = (options.closeOnly || restResult || (turnModal ? !options.saveLabel || typeof onSave !== 'function' : ownsModalActions)) ? 'none' : '';
-    sb.hidden=!!options.closeOnly;
-    sb.textContent = options.saveLabel || 'Save';
     sb.onclick = function(e){
       try { if (e) { e.preventDefault(); e.stopPropagation(); } } catch(_) {}
       saveModal();
@@ -57677,11 +57648,11 @@ function closeModal(options) {
     modal.style.display = '';
     modal.setAttribute('aria-hidden','true');
   }
-  if (modalBox) modalBox.classList.remove('barter-modal','captured-state-modal','equipment-register-modal','canonical-inventory-editor','canonical-inventory-item-editor','canonical-inventory-effect-editor');
+  if (modalBox) modalBox.classList.remove('canonical-inventory-editor','canonical-inventory-item-editor','canonical-inventory-effect-editor','turn-mode-modal');
   setCanonicalModalShellMode('standard');
   if (modalTitle) { modalTitle.textContent = 'Edit'; }
   if (modalBody) { modalBody.innerHTML = ''; }
-  if (sb) { sb.style.display = ''; sb.textContent = 'Save'; }
+  if (sb) { sb.style.display = ''; setCanonicalModalPrimaryAction(sb,{disabled:false,label:'Save',hidden:false}); }
   const closedConfiguredInventoryChoice=!!(modalBox&&modalBox.dataset&&modalBox.dataset.configuredInventoryChoice==='1');
   if(modalBox&&modalBox.dataset)delete modalBox.dataset.configuredInventoryChoice;
   _modalSave = null;
@@ -61165,7 +61136,7 @@ function _hydrateActiveCharacter(char, options) {
 
 })();
 
-const DATA_VERSION = 'prototype5-v815.656';
+const DATA_VERSION = 'prototype5-v815.661';
 
 (function classBuildNumberCleanser(){
   const W = (typeof window !== 'undefined') ? window : null;
@@ -69544,7 +69515,6 @@ window.classAdvancementPreflight=classAdvancementPreflight;window.openClassAdvan
     const open = typeof W.openModal === 'function' ? W.openModal : openModal;
     open(cfg.title || 'Add Equipment (from Register)',body,null,{closeOnly:true,cancelLabel:'Cancel',shellMode:'picker'});
     const modalBox = D.getElementById('modal-box');
-    if(modalBox)modalBox.classList.add('equipment-register-modal');
     const modalFooter = modalBox ? Array.from(modalBox.children || []).find(el => el && el.classList && el.matches('.form-btn-row,.form-btn-row--inline')) : null;
     if (modalFooter) {
       modalFooter.querySelectorAll('[data-modal-footer-accessory="1"]').forEach(node => node.remove());
@@ -70006,7 +69976,7 @@ window.classAdvancementPreflight=classAdvancementPreflight;window.openClassAdvan
     const variants = itemVariants(item, def);
     let variant = st.variant || cm.creature || variants[0] || item.name;
     if (variants.length > 1 && (!st.variant || !baseStatByVariant(item, st.variant))) {
-      const body = `<div class="dialog-help">Choose the creature stat block to create from ${esc(item.name)}.</div>${window.SpellEffectOptionDialogs.renderOptionField({id:"v741-summon-variant",label:"Creature",type:"select",options:variants.map(v=>[v,v])},variants.includes(variant)?variant:null)}${ownedModalActionRowHtml(`<button class="tb-btn" onclick="closeModal()">Cancel</button><button class="tb-btn primary" onclick="window._confirmDeferredSummon(${Number(invIndex)||0})">Summon</button>`)}`;
+      const body = `${window.SpellEffectOptionDialogs.renderOptionField({id:"v741-summon-variant",label:"Creature",type:"select",options:variants.map(v=>[v,v])},variants.includes(variant)?variant:null,{help:`Choose the creature stat block to create from ${item.name}.`})}${ownedModalActionRowHtml(`<button class="tb-btn" onclick="closeModal()">Cancel</button><button class="tb-btn primary" onclick="window._confirmDeferredSummon(${Number(invIndex)||0})">Summon</button>`)}`;
       if (typeof openModal === 'function') openModal('Summon Creature', body, () => {});
       else if (typeof _alertModal === 'function') _alertModal('Summon Creature', 'Choose a variant first.');
       else if (typeof W._toast === 'function') W._toast('Choose a variant first.');
@@ -79360,9 +79330,7 @@ const damage = rp.damage || {}, save = rp.save || {}, target = rp.target || {};
         .map(hit=>hit&&hit.row).find(row=>row&&row.onDeath&&S(row.onDeath.kind)==='reincarnate');
       if(rebirth&&typeof openModal==='function'){
         const max=Math.max(1,Number(ch.hp&&ch.hp.max)||1),
-          body='<div class="dialog-help">'+S(rebirth.onDeath.prompt)+
-            '</div>'+
-            ''+canonicalNumberStepperHtml('surge-reincarnate-hp','1','1',''+max+'',false,'',{label:'Hitpoints in the new body',fieldPresentation:{labelFor:true,native:"bare"}})+'';
+          body=canonicalNumberStepperHtml('surge-reincarnate-hp','1','1',''+max+'',false,'',{label:'Hitpoints in the new body',fieldPresentation:{labelFor:true,help:S(rebirth.onDeath.prompt)}});
         openModal('Wild Magic Surge — Reincarnate',body,()=>{
           const field=document.getElementById('surge-reincarnate-hp'),
             hp=Math.max(1,Math.min(max,Math.floor(Number(field&&field.value)||1))),
@@ -83477,7 +83445,7 @@ const damage = rp.damage || {}, save = rp.save || {}, target = rp.target || {};
       const levels=[['','Choose effect level',required],...Array.from({length:10},(_,level)=>[level,'Level '+level])];
       const controls=renderField({id:"spell-cast-target-source",label:"Magical effect to dispel",type:"select",options:effects},null,{optionStates:true})
         +renderField({id:"spell-cast-target-magical",type:"checkbox",label:" This is a magical effect"},null,{rowAttributes:'id="spell-cast-confirm-magical" hidden'})
-        +`<div class="form-row" id="spell-cast-external-level" hidden>${renderField({id:"spell-cast-target-level",label:"Effect level",type:"select",options:levels},null,{native:"bare",optionStates:true})}<div class="dialog-help">For an effect without a declared spell level, use the level agreed at your table.</div></div>`;
+        +renderField({id:"spell-cast-target-level",label:"Effect level",type:"select",options:levels},null,{rowAttributes:'id="spell-cast-external-level" hidden',optionStates:true,help:"For an effect without a declared spell level, use the level agreed at your table."});
       confirmInAppModal((spellName(sp)||'Spell')+' — Target','Choose a magical effect within range. External effects are resolved at the table.',ok=>{
         if(!ok||currentChar()!==ch||optionToken(token)!==opt||opt.castCommitted||(Number(opt.castLevel)||spellLevel(sp))!==castLevel||actorContext&&W.CharacterActorContext?.isCurrent(actorContext)!==true)return;
         const selected=selectedSource,target=targets.find(row=>row.id===selected),manual=selected==='external'||target?.level===null;
@@ -84509,7 +84477,7 @@ if(char!==currentChar()||!recoveryRows(char).includes(row)||W.CanonicalZeroHpSta
     const features=physicalFocusFeatures(char,spell,opt);if(!features.length){opt.physicalFocusResolved=true;return false;}
     const actor=W.CharacterActorContext.capture(char),snapshot=JSON.stringify([char.classes,char.combat?.turnMode]),rows=features.map(f=>({feature:f,items:physicalFocusRows(char,f.spellRollBonus)}));
     if(!rows.some(r=>r.items.length)){opt.physicalFocusResolved=true;opt.physicalFocusBindings={};return false;}
-    openModal('Spellcasting focus',rows.map((r,i)=>window.SpellEffectOptionDialogs.renderOptionField({id:'spell-physical-focus-'+i,label:r.feature.name,options:[['','Cast without this benefit'],...r.items.map((item,j)=>[j,item.label])]},null,{native:'wrapped'})+'<div class="dialog-help">'+esc(r.feature.spellRollBonus.physicalFocus.confirmation)+'</div>').join(''),()=>{
+    openModal('Spellcasting focus',rows.map((r,i)=>window.SpellEffectOptionDialogs.renderOptionField({id:'spell-physical-focus-'+i,label:r.feature.name,options:[['','Cast without this benefit'],...r.items.map((item,j)=>[j,item.label])]},null,{help:r.feature.spellRollBonus.physicalFocus.confirmation})).join(''),()=>{
       if(optionToken(token)!==opt||opt.castCommitted||!W.CharacterActorContext.isCurrent(actor)||snapshot!==JSON.stringify([char.classes,char.combat?.turnMode]))return false;
       const bindings={};for(let i=0;i<rows.length;i++){const value=document.getElementById('spell-physical-focus-'+i)?.value;if(value==null||value==='')continue;const row=rows[i].items[Number(value)];if(!row)return false;const saved={kind:'physicalFocus',ownerCharacterId:T(char.characterId),itemInstanceId:row.itemInstanceId,sourceItemId:row.sourceItemId,signature:row.signature};if(!physicalFocusBinding(char,rows[i].feature.spellRollBonus,saved))return false;bindings[rows[i].feature.featureId]=saved;}
       opt.physicalFocusBindings=bindings;opt.physicalFocusResolved=true;closeModal();executeCastMethod(token);return false;
@@ -84579,7 +84547,7 @@ if(char!==currentChar()||!recoveryRows(char).includes(row)||W.CanonicalZeroHpSta
     const binding=optionBindings[T(token)],classes=JSON.stringify(char.classes),spellSignature=JSON.stringify(spell),turn=W.CombatTurnMode,ordinal=turn?.turnOrdinal(char),revision=turn?.actionUseRevision(char),enabled=!!turn?.isEnabled(char),snap=rows.map(row=>({sourceId:row.sourceId,ruleSignature:JSON.stringify(row.rule),counterBefore:Number(W.CanonicalFeatureState.get(char,row.feature,row.rule.counterKey)||0)}));
     const current=()=>currentChar()===char&&optionBindings[T(token)]===binding&&optionToken(token)===opt&&!opt.castCommitted&&W.CharacterActorContext.isCurrent(binding.actorContext)&&JSON.stringify(char.classes)===classes&&JSON.stringify(resolveSpell(opt.raw||opt.spell))===spellSignature&&!!turn?.isEnabled(char)===enabled&&turn?.turnOrdinal(char)===ordinal&&turn?.actionUseRevision(char)===revision&&JSON.stringify(sourceCastModifierRows(char,spell,opt).map(row=>({sourceId:row.sourceId,ruleSignature:JSON.stringify(row.rule),counterBefore:Number(W.CanonicalFeatureState.get(char,row.feature,row.rule.counterKey)||0)})))===JSON.stringify(snap);
     const choices=rows.map((row,index)=>{const before=snap[index].counterBefore,count=before?((before+1)*Number(opt.castLevel||spell.level)):0;return [row.sourceId,T(row.name)+(count?' · '+count+'d12 necrotic to you':' · no casting damage')];});
-    openModal(spellName(spell)+' — Spell Feature','<div class="dialog-help">Choose before casting. Maximum damage applies to this exact casting. Repeated uses before a Long Rest cause immediate necrotic damage that ignores resistance and immunity.</div>'+window.SpellEffectOptionDialogs.renderOptionField({id:"spell-source-cast-modifier",label:"Damage option ",options:[['','Standard damage'],...choices]},null,{native:'wrapped'}),()=>{
+    openModal(spellName(spell)+' — Spell Feature',window.SpellEffectOptionDialogs.renderOptionField({id:"spell-source-cast-modifier",label:"Damage option ",options:[['','Standard damage'],...choices]},null,{help:'Choose before casting. Maximum damage applies to this exact casting. Repeated uses before a Long Rest cause immediate necrotic damage that ignores resistance and immunity.'}),()=>{
       if(!current())return false;const id=T(document.getElementById('spell-source-cast-modifier')?.value),selected=snap.find(row=>row.sourceId===id);if(id&&!selected)return false;
       opt.sourceCastModifier=selected?clone(selected):null;opt.sourceCastModifierResolved=true;executeCastMethod(T(token));return false;
     },{saveLabel:'Cast'});return false;
@@ -84837,7 +84805,7 @@ const def=spell?.formReplacementSource;if(def?.schema!=='spellFormReplacement.v1
     const current=()=>{const live=resolveSpell(raw||opt.spell);return currentChar()===char&&optionToken(token)===opt&&!opt.castCommitted&&!!turn?.isEnabled(char)===enabled&&turn?.turnOrdinal(char)===ordinal&&turn?.actionUseRevision(char)===revision&&JSON.stringify(char.classes||[])===classes&&(!ownedRaw||A(char.spells).includes(raw))&&JSON.stringify(raw)===rawSignature&&JSON.stringify([live?.castActionSelection,live?.activatedEffects])===sourceSignature&&JSON.stringify([opt.method,opt.castLevel,opt.cost,opt.ctx?.castIntent])===methodSignature;};
     const rows=[...(profile.optional?[['',profile.skipLabel||'No initial action']]:[]),...actions.map(action=>[action.id,action.buttonLabel||action.actionLabel||action.label||action.id])];
     if(typeof openModal!=='function')return false;
-    openModal(spellName(spell)+' — When Cast','<div class="dialog-help">'+esc(profile.prompt||'Choose the action included in casting.')+'</div>'+window.SpellEffectOptionDialogs.renderOptionField({id:"spell-initial-action",label:"When cast",options:rows},null,{native:"bare"}),()=>{
+    openModal(spellName(spell)+' — When Cast',window.SpellEffectOptionDialogs.renderOptionField({id:"spell-initial-action",label:"When cast",options:rows},null,{help:profile.prompt||'Choose the action included in casting.'}),()=>{
       if(!current())return false;
       const id=T(document.getElementById('spell-initial-action')?.value);
       if(!(id===''&&profile.optional)&&!actions.some(action=>T(action.id)===id))return false;
@@ -85022,7 +84990,7 @@ const def=spell?.formReplacementSource;if(def?.schema!=='spellFormReplacement.v1
     const timing=longCastTiming(sp,opt);
     if(timing.choices){
       const binding=optionBindings[T(token)],actorContext=W.CharacterActorContext.capture(char),selectId='long-cast-time-choice';let control=null;
-      openModal('Casting Time','<div class="dialog-help">Choose which casting to use.</div>'+window.SpellEffectOptionDialogs.renderOptionField({id:selectId,options:[['','Choose casting time'],...timing.choices.map((choice,i)=>[i,choice.label])]},null),()=>{const value=document.getElementById(selectId)?.value,index=value===''?NaN:Number(value);if(!control?.isConnected||document.getElementById(selectId)!==control||opt.castCommitted||optionBindings[T(token)]!==binding||!W.CharacterActorContext.isCurrent(actorContext)||!timing.choices[index])return false;opt.castingTimeOverride=timing.choices[index].label;opt.actionEconomy=timing.choices[index].seconds?'cast':'A';closeModal();executeCastMethod(token);return false;},{saveLabel:'Continue'});control=document.getElementById(selectId);return false;
+      openModal('Casting Time',window.SpellEffectOptionDialogs.renderOptionField({id:selectId,label:"Casting time",options:[['','Choose casting time'],...timing.choices.map((choice,i)=>[i,choice.label])]},null,{help:"Choose which casting to use."}),()=>{const value=document.getElementById(selectId)?.value,index=value===''?NaN:Number(value);if(!control?.isConnected||document.getElementById(selectId)!==control||opt.castCommitted||optionBindings[T(token)]!==binding||!W.CharacterActorContext.isCurrent(actorContext)||!timing.choices[index])return false;opt.castingTimeOverride=timing.choices[index].label;opt.actionEconomy=timing.choices[index].seconds?'cast':'A';closeModal();executeCastMethod(token);return false;},{saveLabel:'Continue'});control=document.getElementById(selectId);return false;
     }
     if(setupOnly||!timing.seconds)return true;
     const existing=pendingLongCast(char);if(existing){openLongCast(char,existing.inst.id);return false;}
@@ -85399,7 +85367,7 @@ if(!opt.spellAlternativeBranch)return true;
     const renderRestoration=(ref,index)=>{
       if(config.kind!=='healingRestoration')return '';
       const recipient=ref&&targets.targetActor(char,ref),items=recipient?A(W.resolveCanonicalEquipmentRows?.(recipient)).filter(row=>row.item.attunement===true):[],effects=recipient?spellAlternativeRestorationEffects(recipient):[];
-      return '<div class="dialog-help">'+(recipient?'Eligible recorded effects: '+(effects.map(row=>esc(row.name)).join(', ')||'none')+'.':'External creature: resolve its healing and restoration at the table.')+'</div>'+(items.length?window.SpellEffectOptionDialogs.renderOptionField({id:'spell-alternative-target-'+index+'-curses',label:"Cursed attunements to end",type:"select",options:items.map(row=>[row.key,row.name,{selected:A(restoreItems[index]).includes(row.key)}])},null,{native:'wrapped',attributes:"multiple",optionStates:true})+'<div class="dialog-help">Select only attunements to cursed items that this restoration ends. Leave ordinary attunements unselected.</div>':'');
+      return '<div class="dialog-help">'+(recipient?'Eligible recorded effects: '+(effects.map(row=>esc(row.name)).join(', ')||'none')+'.':'External creature: resolve its healing and restoration at the table.')+'</div>'+(items.length?window.SpellEffectOptionDialogs.renderOptionField({id:'spell-alternative-target-'+index+'-curses',label:"Cursed attunements to end",type:"select",options:items.map(row=>[row.key,row.name,{selected:A(restoreItems[index]).includes(row.key)}])},null,{attributes:"multiple",optionStates:true,help:'Select only attunements to cursed items that this restoration ends. Leave ordinary attunements unselected.'}):'');
     };
     const renderTargets=()=>{
       const root=document.getElementById('spell-alternative-targets');if(!root)return;
@@ -85536,13 +85504,13 @@ if(opt.spellDuplication){
     if(opt.durationChoice){sp.durationChoice=clone(opt.durationChoice);sp.durationSpec=clone(opt.durationChoice);sp.duration=W.SourceShape.durationLabel(sp.durationSpec);sp.ongoing=sp.durationSpec.kind!=='instant';}
     if(sp.durationSpec?.kind==='choice'&&!opt.durationChoice){
       const options=A(sp.durationSpec.options),signature=JSON.stringify([ch.classes,ch.combat?.turnMode]);
-      openModal('Choose Spell Duration','<div class="dialog-help">Choose the duration branch for this cast.</div>'+window.SpellEffectOptionDialogs.renderOptionField({id:'spell-duration-choice',options:[['','Choose duration'],...options.map((cfg,index)=>[index,cfg.label||W.SourceShape.durationLabel(cfg)])]},null),()=>{const raw=document.getElementById('spell-duration-choice')?.value,index=raw==null||raw===''?NaN:Number(raw);if(currentChar()!==ch||optionToken(token)!==opt||opt.castCommitted||signature!==JSON.stringify([ch.classes,ch.combat?.turnMode])||!Number.isInteger(index)||!options[index])return false;opt.durationChoice=clone(options[index]);opt.spell=Object.assign({},sp,{durationChoice:opt.durationChoice,durationSpec:opt.durationChoice,duration:W.SourceShape.durationLabel(opt.durationChoice),ongoing:opt.durationChoice.kind!=='instant'});closeModal();executeCastMethod(token);return false;},{saveLabel:'Continue'});return false;
+      openModal('Choose Spell Duration',window.SpellEffectOptionDialogs.renderOptionField({id:'spell-duration-choice',label:"Spell duration",options:[['','Choose duration'],...options.map((cfg,index)=>[index,cfg.label||W.SourceShape.durationLabel(cfg)])]},null,{help:"Choose the duration branch for this cast."}),()=>{const raw=document.getElementById('spell-duration-choice')?.value,index=raw==null||raw===''?NaN:Number(raw);if(currentChar()!==ch||optionToken(token)!==opt||opt.castCommitted||signature!==JSON.stringify([ch.classes,ch.combat?.turnMode])||!Number.isInteger(index)||!options[index])return false;opt.durationChoice=clone(options[index]);opt.spell=Object.assign({},sp,{durationChoice:opt.durationChoice,durationSpec:opt.durationChoice,duration:W.SourceShape.durationLabel(opt.durationChoice),ongoing:opt.durationChoice.kind!=='instant'});closeModal();executeCastMethod(token);return false;},{saveLabel:'Continue'});return false;
     }
     const requiresCasterAbility=_spellIsAttackRuntime(sp)&&!Number.isFinite(_spellAttackBonusRuntimeValue(sp,ch))||_spellIsSaveRuntime(sp)&&!Number.isFinite(_spellSaveDCRuntimeValue(sp,ch))||_spellFormulaHasDynamicAbility(sp.damage)||sp.tempHp?.formula==='abilityMod'||sp.name==='Heroism'||!!sp.controlledCreatureSource||opt.ctx?.castIntent==='store-item-spell';
     if(requiresCasterAbility&&!Number.isFinite(_spellcastingAbilityModForSpell(sp,ch))||opt.ctx?.castIntent==='store-item-spell'&&!['STR','DEX','CON','INT','WIS','CHA'].includes(sp.spellcastingAbility||_spellcastingAbilityStatForClass(String(sp.castingClass||'').split('·')[0].trim()))){
       const choices=['STR','DEX','CON','INT','WIS','CHA'].filter(ability=>ch.abilities?.[ability]!=null&&ch.abilities[ability]!==''&&Number.isFinite(Number(ch.abilities[ability]))),signature=JSON.stringify(ch.abilities);
       if(!choices.length){W._toast?.('Set the caster ability scores before casting.');return false;}
-      W.openModal('Choose Casting Ability','<div class="dialog-help">Select the casting ability for this cast.</div>'+window.SpellEffectOptionDialogs.renderOptionField({id:"cast-ability-choice",label:"Casting ability",options:[['','Choose ability'],...choices.map(ability=>[ability,ability])]},null),()=>{const ability=document.getElementById('cast-ability-choice')?.value;if(currentChar()!==ch||optionToken(token)!==opt||opt.castCommitted||JSON.stringify(ch.abilities)!==signature||!choices.includes(ability))return false;opt.castingAbility=ability;opt.spell=Object.assign({},sp,{spellcastingAbility:ability});W.closeModal?.();executeCastMethod(token);return false;},{saveLabel:'Continue'});return false;
+      W.openModal('Choose Casting Ability',window.SpellEffectOptionDialogs.renderOptionField({id:"cast-ability-choice",label:"Casting ability",options:[['','Choose ability'],...choices.map(ability=>[ability,ability])]},null,{help:"Select the casting ability for this cast."}),()=>{const ability=document.getElementById('cast-ability-choice')?.value;if(currentChar()!==ch||optionToken(token)!==opt||opt.castCommitted||JSON.stringify(ch.abilities)!==signature||!choices.includes(ability))return false;opt.castingAbility=ability;opt.spell=Object.assign({},sp,{spellcastingAbility:ability});W.closeModal?.();executeCastMethod(token);return false;},{saveLabel:'Continue'});return false;
     }
 
     if(opt.freeCast||opt.raw?._bonusSlotId||sp._bonusSlotId||_workbookFeatRow(sp.sourceFeatureId||sp._spellGrantFeatureId)?.featSpellcastingAbility){
@@ -87415,7 +87383,7 @@ W.updateVisibleDataVersionTitle = updateTitle;
     W.__pendingItemMechanicControlledSource={char,item,mechanic:clone(mechanic),effectIndex:row.index,forms:forms.slice(),ctx:Object.assign({},ctx||{}),isCurrent:itemMechanicContinuationGuard(char,item,mechanic,ctx)};
     const options=forms.map(id=>[id,controlledSourceFormLabel(id)]);
     const prompt=S(def.selectionPrompt||def.note||'Choose the creature or form to create from this item source.');
-    try{openModal(title,`<div class="dialog-help">${esc(prompt)}</div>${window.SpellEffectOptionDialogs.renderOptionField({id:"item-mechanic-controlled-source-form",label:"Creature / Form",type:"select",options},null)}${ownedModalActionRowHtml('<button class="tb-btn" onclick="window._cancelItemMechanicControlledSource()">Cancel</button><button class="tb-btn primary" onclick="window._confirmItemMechanicControlledSource()">Create</button>')}`,()=>W._confirmItemMechanicControlledSource());return {type:'itemMechanicSelectionPending',pending:true,sourceId:S(def.sourceId||def.id),forms:forms.slice()};}catch(_){W.__pendingItemMechanicControlledSource=null;return null;}
+    try{openModal(title,`${window.SpellEffectOptionDialogs.renderOptionField({id:"item-mechanic-controlled-source-form",label:"Creature / Form",type:"select",options},null,{help:prompt})}${ownedModalActionRowHtml('<button class="tb-btn" onclick="window._cancelItemMechanicControlledSource()">Cancel</button><button class="tb-btn primary" onclick="window._confirmItemMechanicControlledSource()">Create</button>')}`,()=>W._confirmItemMechanicControlledSource());return {type:'itemMechanicSelectionPending',pending:true,sourceId:S(def.sourceId||def.id),forms:forms.slice()};}catch(_){W.__pendingItemMechanicControlledSource=null;return null;}
   }
   function openControlledSourceRandomMechanic(char,item,mechanic,row,ctx){
     if(!row||!row.table||!row.table.entries.length||typeof W.openGenericRollTableDialog!=='function')return null;
@@ -87845,7 +87813,7 @@ function resolveRandomTableStateSelection(char,item,effect,ctx){const table=rand
       content=`${activeControl}<div class="content-stack">${fields.map((field,index)=>capturedStateFieldHtml(field,values[field.key],index,'single',null)).join('')}</div>`;
     }
     const body=`<div class="captured-state-dialog content-stack">${intro}${content}${ownedModalActionRowHtml(`<button class="tb-btn" onclick="window._cancelItemMechanicCapturedState()">Cancel</button>${effect.allowClear===false?'':`<button class="tb-btn danger" onclick="window._clearItemMechanicCapturedState()">${esc(effect.clearLabel||(multiple?'Clear All':'Clear'))}</button>`}<button class="tb-btn primary" onclick="window._confirmItemMechanicCapturedState()">${esc(effect.saveLabel||'Save')}</button>`,'captured-state-dialog-actions')}</div>`;
-    try{openModal(title,body,()=>W._confirmItemMechanicCapturedState(),{shellMode:'captured'});const box=document.getElementById('modal-box');if(box)box.classList.add('captured-state-modal');if(multiple)capturedStateWireAggregateRefresh(pending);return {type:'itemMechanicCapturedStatePending',pending:true,sourceId:S(effect.effectId),stateKey:capturedStateKey(effect)};}catch(_){W.__pendingItemMechanicCapturedState=null;return null;}
+    try{openModal(title,body,()=>W._confirmItemMechanicCapturedState(),{shellMode:'captured'});if(multiple)capturedStateWireAggregateRefresh(pending);return {type:'itemMechanicCapturedStatePending',pending:true,sourceId:S(effect.effectId),stateKey:capturedStateKey(effect)};}catch(_){W.__pendingItemMechanicCapturedState=null;return null;}
   }
   W._cancelItemMechanicCapturedState=function(){const pending=W.__pendingItemMechanicCapturedState;W.__pendingItemMechanicCapturedState=null;try{if(typeof closeModal==='function')closeModal();}catch(_){}cancelItemMechanicContinuation(pending&&pending.ctx);return true;};
   W._confirmItemMechanicCapturedState=function(){return finishCapturedStateMechanic(W.__pendingItemMechanicCapturedState,false);};
@@ -88488,9 +88456,7 @@ function resolveRandomTableStateSelection(char,item,effect,ctx){const table=rand
     const effect=row.effect,ability=S(effect&&effect.ability||'DEX').toUpperCase(),dc=Math.max(0,Number(effect&&effect.dc)||0),target=S(context.externalConsumableUse?context.targetRef?.label||'External recipient':effect&&effect.target||'Target'),nextContext=Object.assign({},context,{externalSavingThrowResults:Object.assign({},context.externalSavingThrowResults)}),owner=W.CanonicalExternalSaveTrackingLifecycle;
     const cancel=()=>{if(settled)return;settled=true;cancelItemMechanicContinuation(context);},blocked=()=>{cancel();return {type:'itemMechanicExternalSavingThrowBlocked',pending:false,blocked:true,reason:'saving-throw-dialog-unavailable'};};
     const finish=(passed,dialogDone)=>{if(settled)return null;if(!current()){cancel();try{if(typeof dialogDone==='function')dialogDone();}catch(_){}return null;}settled=true;nextContext.externalSavingThrowResults[row.key]=canonicalSavingThrowResult(effect,passed===true);let completed=false;const done=()=>{if(completed)return;completed=true;try{if(typeof dialogDone==='function')dialogDone();}catch(_){}};const priorResolved=nextContext.onItemMechanicResolved;let notified=false;nextContext.onItemMechanicResolved=resolved=>{if(notified)return;notified=true;try{if(typeof priorResolved==='function')priorResolved(resolved);}finally{done();}};const result=applyCanonicalMechanic(char,item,mechanic,nextContext);if(!result||result.blocked||result.ok===false)cancelItemMechanicContinuation(nextContext);else if(context.consumeOnSuccess&&!result.pending)finalizeControlledSourceMechanicSuccess({char,item,ctx:nextContext},result,'');try{if(result&&result.pending!==true){if(typeof saveRoster==='function')saveRoster();if(typeof renderAll==='function')renderAll();setTimeout(done,0);}}catch(_){}return result;};
-    if(owner&&typeof owner.prompt==='function'){if(owner.prompt(effect,{target,mode:'initial',composeConsequences:true,onResolve:finish,onCancel:cancel,isCurrent:current})===false)return blocked();return {type:'itemMechanicExternalSavingThrowPending',pending:true,sourceId:S(mechanic&&mechanic.sourceId),effectId:S(effect&&effect.effectId),trackingMode:'save-fail'};}
-    const confirm=typeof _confirmModal==='function'?_confirmModal:(typeof W._confirmModal==='function'?W._confirmModal:null);if(!confirm)return blocked();
-    if(confirm(effect.name||'Saving Throw',W.CanonicalSavingThrowDialogLifecycle?.detail?.(effect,{target})||`${target}: DC ${dc} ${ability} saving throw.`,failed=>finish(!failed),{okLabel:'Fail',cancelLabel:'Save',danger:true,stackAboveDiceRoller:true,preserveParentModal:true})===false)return blocked();
+    if(owner.prompt(effect,{target,mode:'initial',composeConsequences:true,onResolve:finish,onCancel:cancel,isCurrent:current})===false)return blocked();
     return {type:'itemMechanicExternalSavingThrowPending',pending:true,sourceId:S(mechanic&&mechanic.sourceId),effectId:S(effect&&effect.effectId),trackingMode:'save-fail'};
   }
   function projectSavingThrowConsequenceEffects(effects,context){
@@ -88536,7 +88502,7 @@ function resolveRandomTableStateSelection(char,item,effect,ctx){const table=rand
     try{if(typeof ensureCanonicalInventoryItemInstanceId==='function')ensureCanonicalInventoryItemInstanceId(target);}catch(_){}let key='';try{if(typeof canonicalInventoryItemInstanceKey==='function')key=S(canonicalInventoryItemInstanceKey(target,index));else if(typeof W.canonicalInventoryItemInstanceKey==='function')key=S(W.canonicalInventoryItemInstanceKey(target,index));}catch(_){}if(!key)key=S(target&&target.itemInstanceId||target&&target.instanceId||target&&target.id||'');if(!key)return null;return {item:target,index,key,kind:row.kind,label:S(target&&target.name)||row.label,quantity:Math.max(1,Number(target&&target.qty)||1)};
   }
   function finishItemTargetSelection(pending,index){if(!pending||pending.committed)return false;if(pending.isCurrent?.()===false){W._cancelCanonicalItemTargetSelection();return false;}const chosen=A(pending.rows).find(row=>row.index===Number(index)),rows=itemTargetSelectionCandidates(pending.char,pending.item,pending.mechanic),live=chosen&&rows.find(row=>row.item===chosen.item&&row.kind===chosen.kind&&row.quantity===chosen.quantity&&row.damageType===chosen.damageType);if(!live)return false;const selected=live.index;const result=applyCanonicalMechanic(pending.char,pending.item,pending.mechanic,Object.assign({},pending.ctx||{},{targetItemSelectionResolved:true,targetItemIndex:selected}));if(!result)return false;pending.committed=true;try{if(typeof closeModal==='function')closeModal();}catch(_){}W.__pendingCanonicalItemTargetSelection=null;return finalizeControlledSourceMechanicSuccess(pending,result,result.pending?'':('Applied to '+S(rows.find(row=>row.index===selected)&&rows.find(row=>row.index===selected).label)+'.'));}
-  function openItemTargetSelection(char,item,mechanic,ctx){const rows=itemTargetSelectionCandidates(char,item,mechanic),cfg=itemTargetSelectionConfig(mechanic);if(!cfg||!rows.length){if(typeof W._toast==='function')W._toast('No eligible inventory target is available.');return null;}const pending={char,item,mechanic:clone(mechanic),ctx:Object.assign({},ctx||{}),rows,isCurrent:itemMechanicContinuationGuard(char,item,mechanic,ctx)};W.__pendingCanonicalItemTargetSelection=pending;const options=rows.map(row=>{const count=Math.min(row.quantity,cfg.ammunitionMaxQuantity);return [row.index,S(row.label)+(row.kind==='ammunition'?` (${count} piece${count===1?'':'s'})`:'')];});try{openModal(mechanic.name||item.name||'Choose Target',`<div class="dialog-help">Choose the physical inventory item affected by this use.</div>${window.SpellEffectOptionDialogs.renderOptionField({id:"canonical-item-target-selection",label:cfg.label,options},null)}${ownedModalActionRowHtml('<button class="tb-btn" onclick="window._cancelCanonicalItemTargetSelection()">Cancel</button><button class="tb-btn primary" onclick="window._confirmCanonicalItemTargetSelection()">Confirm</button>')}`,()=>W._confirmCanonicalItemTargetSelection());return {type:'itemTargetSelectionPending',pending:true,sourceId:S(mechanic.sourceId),targets:rows.map(row=>({index:row.index,label:row.label,kind:row.kind,quantity:row.quantity}))};}catch(_){W.__pendingCanonicalItemTargetSelection=null;return null;}}
+  function openItemTargetSelection(char,item,mechanic,ctx){const rows=itemTargetSelectionCandidates(char,item,mechanic),cfg=itemTargetSelectionConfig(mechanic);if(!cfg||!rows.length){if(typeof W._toast==='function')W._toast('No eligible inventory target is available.');return null;}const pending={char,item,mechanic:clone(mechanic),ctx:Object.assign({},ctx||{}),rows,isCurrent:itemMechanicContinuationGuard(char,item,mechanic,ctx)};W.__pendingCanonicalItemTargetSelection=pending;const options=rows.map(row=>{const count=Math.min(row.quantity,cfg.ammunitionMaxQuantity);return [row.index,S(row.label)+(row.kind==='ammunition'?` (${count} piece${count===1?'':'s'})`:'')];});try{openModal(mechanic.name||item.name||'Choose Target',`${window.SpellEffectOptionDialogs.renderOptionField({id:"canonical-item-target-selection",label:cfg.label,options},null,{help:'Choose the physical inventory item affected by this use.'})}${ownedModalActionRowHtml('<button class="tb-btn" onclick="window._cancelCanonicalItemTargetSelection()">Cancel</button><button class="tb-btn primary" onclick="window._confirmCanonicalItemTargetSelection()">Confirm</button>')}`,()=>W._confirmCanonicalItemTargetSelection());return {type:'itemTargetSelectionPending',pending:true,sourceId:S(mechanic.sourceId),targets:rows.map(row=>({index:row.index,label:row.label,kind:row.kind,quantity:row.quantity}))};}catch(_){W.__pendingCanonicalItemTargetSelection=null;return null;}}
   W._confirmCanonicalItemTargetSelection=()=>{const pending=W.__pendingCanonicalItemTargetSelection,el=document.getElementById('canonical-item-target-selection');return finishItemTargetSelection(pending,el?Number(el.value):NaN);};
   W._cancelCanonicalItemTargetSelection=()=>{const pending=W.__pendingCanonicalItemTargetSelection;W.__pendingCanonicalItemTargetSelection=null;try{if(typeof closeModal==='function')closeModal();}catch(_){}cancelItemMechanicContinuation(pending&&pending.ctx);return false;};
   W.CanonicalItemTargetSelectionModel=Object.freeze({config:itemTargetSelectionConfig,candidates:itemTargetSelectionCandidates,binding:selectedItemTargetBinding});
@@ -88572,7 +88538,7 @@ function resolveRandomTableStateSelection(char,item,effect,ctx){const table=rand
     if(context.suppressRollDialog)return {blocked:true,reason:'accepted-duration-result-required'};
     const current=itemMechanicContinuationGuard(char,source,mechanic,context),resume=next=>{if(!current()){cancelItemMechanicContinuation(context);return null;}const result=applyCanonicalMechanic(char,item,mechanic,next);if(result&&!result.blocked)finalizeControlledSourceMechanicSuccess({char,item,ctx:next},result,'');return result;};
     if(request.kind==='choice'){
-      const options=A(request.cfg.options);openModal('Choose Duration','<div class="dialog-help">Choose the duration branch for this use.</div>'+window.SpellEffectOptionDialogs.renderOptionField({id:'item-duration-choice',options:[['','Choose duration'],...options.map((cfg,index)=>[index,S(cfg.label||W.SourceShape.durationLabel(cfg))])]},null),()=>{const raw=document.getElementById('item-duration-choice')?.value,index=raw==null||raw===''?NaN:Number(raw);if(!current()||!Number.isInteger(index)||!options[index])return false;closeModal();resume(Object.assign({},context,{durationChoices:Object.assign({},choices,{[request.signature]:index})}));return false;});return {pending:true,type:'itemDurationChoice'};
+      const options=A(request.cfg.options);openModal('Choose Duration',window.SpellEffectOptionDialogs.renderOptionField({id:'item-duration-choice',label:"Item duration",options:[['','Choose duration'],...options.map((cfg,index)=>[index,S(cfg.label||W.SourceShape.durationLabel(cfg))])]},null,{help:"Choose the duration branch for this use."}),()=>{const raw=document.getElementById('item-duration-choice')?.value,index=raw==null||raw===''?NaN:Number(raw);if(!current()||!Number.isInteger(index)||!options[index])return false;closeModal();resume(Object.assign({},context,{durationChoices:Object.assign({},choices,{[request.signature]:index})}));return false;});return {pending:true,type:'itemDurationChoice'};
     }
     const label=String(mechanic.name||item.name||'Item'),effect={effectId:String(mechanic.sourceId||'item')+'|duration|'+request.path,name:label,formula:request.cfg.formula};
     const opened=openItemChargeFormulaRoll(char,source,effect,Object.assign({},context,{itemFormulaAmount:true,itemFormulaResultType:'duration',itemFormulaAutoClose:true,itemChargeRollLabel:label+' — '+(request.path==='recharge'?'Recharge Delay':'Duration'),itemChargeRollSectionLabel:request.path==='recharge'?'RECHARGE DELAY':'DURATION · '+request.cfg.unit.toUpperCase()+'S',itemChargeRollButtonLabel:'⬡ Roll Duration',isItemChargeTransactionCurrent:current}),prepared=>{
@@ -92238,7 +92204,7 @@ function resolveRandomTableStateSelection(char,item,effect,ctx){const table=rand
       try{W.__lastSourceActionResourceTransaction={label,featureId:S(feature&&feature.featureId),actionId:S(action&&action.actionId||action&&action.id),level:chosen,result,at:new Date().toISOString()};}catch(_){}
       return true;
     };
-    const body='<div class="dialog-help">Choose one expended spell slot to restore. This spends the source action\'s listed resource cost only when the restore succeeds.</div>'+window.SpellEffectOptionDialogs.renderOptionField({id:"source-action-resource-transaction-level",label:"Spell slot",type:"select",options:eligible.map(row=>[S(row.level),`Level ${S(row.level)} — ${S(row.expended)} expended`])},null);
+    const body=window.SpellEffectOptionDialogs.renderOptionField({id:"source-action-resource-transaction-level",label:"Spell slot",type:"select",options:eligible.map(row=>[S(row.level),`Level ${S(row.level)} — ${S(row.expended)} expended`])},null,{help:"Choose one expended spell slot to restore. This spends the source action's listed resource cost only when the restore succeeds."});
     openModal(label,body,()=>{const input=document.getElementById('source-action-resource-transaction-level');return commit(Number(input&&input.value)||eligible[eligible.length-1].level);},{saveLabel:'Restore Slot'});
     return true;
   }
@@ -92535,7 +92501,7 @@ const cfg=action.sourceTeleport,actors=W.CharacterActorContext,capture=actors?.c
       }
       finished=true;return true;
     },{saveLabel:'Teleport'});
-    if(swapCfg){const button=document.getElementById('modal-save-btn'),mode=document.getElementById('source-teleport-mode'),select=document.getElementById('source-teleport-swap-key'),update=()=>{const swapping=mode?.value==='swap',section=document.getElementById('source-teleport-swap');if(section)section.hidden=!swapping;if(button)button.textContent=swapping?'Swap places':'Teleport';const ref=tables.targetFromPicker(ch,'source-teleport-swap',null,{allowSelf:false,includeRoster:true}),actor=tables.targetActor(ch,ref),size=actor?swapSize(actor):'',sizeInput=document.getElementById('source-teleport-size');if(sizeInput){sizeInput.disabled=!!actor;if(actor)sizeInput.value=size;}swapSnapshot=actor?{actor,context:actors.capture(actor,{recipientOf:ch}),body:W.FormReplacementModel?.active(actor)||null,size}:null;const facts=document.getElementById('source-teleport-target-facts');if(facts)facts.textContent=actor?S(actor.name)+' · '+size+' · '+swapType(actor):'For an external creature, supply its actual size and willingness. The destination space must be visible and within30feet.';};mode?.addEventListener('change',update);select?.addEventListener('change',update);update();}
+    if(swapCfg){const button=document.getElementById('modal-save-btn'),mode=document.getElementById('source-teleport-mode'),select=document.getElementById('source-teleport-swap-key'),update=()=>{const swapping=mode?.value==='swap',section=document.getElementById('source-teleport-swap');if(section)section.hidden=!swapping;setCanonicalModalPrimaryAction(button,{label:swapping?'Swap places':'Teleport'});const ref=tables.targetFromPicker(ch,'source-teleport-swap',null,{allowSelf:false,includeRoster:true}),actor=tables.targetActor(ch,ref),size=actor?swapSize(actor):'',sizeInput=document.getElementById('source-teleport-size');if(sizeInput){sizeInput.disabled=!!actor;if(actor)sizeInput.value=size;}swapSnapshot=actor?{actor,context:actors.capture(actor,{recipientOf:ch}),body:W.FormReplacementModel?.active(actor)||null,size}:null;const facts=document.getElementById('source-teleport-target-facts');if(facts)facts.textContent=actor?S(actor.name)+' · '+size+' · '+swapType(actor):'For an external creature, supply its actual size and willingness. The destination space must be visible and within30feet.';};mode?.addEventListener('change',update);select?.addEventListener('change',update);update();}
     return true;
   }
 
@@ -92561,7 +92527,7 @@ const cfg=action.sourceTeleport,actors=W.CharacterActorContext,capture=actors?.c
     const ch=currentChar(),actors=W.CharacterActorContext,captured=actors?.capture(ch),selection=typeof activeChar==='string'?activeChar:'',turn=W.CombatTurnMode,signature=JSON.stringify(action.sourceTurnTrigger);let accepted=false,save;
     if(!captured)return false;
     const current=()=>!accepted&&actors.isCurrent(captured)&&(typeof activeChar==='string'?activeChar:'')===selection&&currentChar()===ch&&!turn?.isEnabled(ch)&&JSON.stringify(action.sourceTurnTrigger)===signature&&sourceActionTurnTriggerAvailability(ch,feature,action).ok&&W.featureActionEligibility?.(ch,action,feature)?.ok!==false&&W.featureActionSourceAvailability?.(action,ch,feature)?.ok!==false;
-    openModal(S(action.label||feature.name),'<div class="dialog-help">Resolve at the '+(action.sourceTurnTrigger?.timing==='end-turn'?'end':'start')+' of this creature’s turn.</div>'+window.SpellEffectOptionDialogs.renderOptionField({id:"source-action-turn-reference",label:"Turn reference ",type:"text",placeholder:"Round 2 \u00b7 creature turn"},'',{native:'wrapped'}),save=()=>{
+    openModal(S(action.label||feature.name),window.SpellEffectOptionDialogs.renderOptionField({id:"source-action-turn-reference",label:"Turn reference ",type:"text",placeholder:"Round 2 \u00b7 creature turn"},'',{help:'Resolve at the '+(action.sourceTurnTrigger?.timing==='end-turn'?'end':'start')+' of this creature’s turn.'}),save=()=>{
       if(_modalSave!==save||!document.getElementById('edit-modal')?.classList.contains('open')||!current())return false;
       const reference=S(document.getElementById('source-action-turn-reference')?.value).toLowerCase().replace(/\s+/g,' ');if(!reference)return false;
       const committed=Object.assign({},action,{__sourceActionUntrackedTurnRef:'table:'+reference});if(!sourceActionTurnTriggerAvailability(ch,feature,committed).ok)return false;
@@ -92631,7 +92597,7 @@ const cfg=action.sourceTeleport,actors=W.CharacterActorContext,capture=actors?.c
     };
     if(availability.requiresTurnReference){
       let accepted=false,save;
-      openModal(S(feature.name)+' — Recharge','<div class="dialog-help">Recharge at the start of this creature’s turn.</div>'+window.SpellEffectOptionDialogs.renderOptionField({id:"feature-recharge-turn-reference",label:"Turn reference ",type:"text",placeholder:"Round 2 \u00b7 creature turn"},'',{native:'wrapped'}),save=()=>{
+      openModal(S(feature.name)+' — Recharge',window.SpellEffectOptionDialogs.renderOptionField({id:"feature-recharge-turn-reference",label:"Turn reference ",type:"text",placeholder:"Round 2 \u00b7 creature turn"},'',{help:"Recharge at the start of this creature’s turn."}),save=()=>{
         if(accepted||_modalSave!==save||!live())return false;
         const reference=S(document.getElementById('feature-recharge-turn-reference')?.value).toLowerCase().replace(/\s+/g,' ');if(!reference)return false;accepted=true;
         const committed=Object.assign({},action,{__sourceActionUntrackedTurnRef:'table:'+reference}),next=Object.assign({},row,{actions:A(row.actions).map(value=>value===action?committed:value)});closeModal();return actors.run(ch,()=>executeRow(next,action.id));
@@ -92836,7 +92802,7 @@ const cfg=action.sourceTeleport,actors=W.CharacterActorContext,capture=actors?.c
       }
       if(!profile||!state||state.current<=0||S(cfg.operation)!=='absorb'){toast(label+': no active ward points.');return false;}
       const current=()=>currentChar()===ch&&Number(owner.state(ch,profile).current)===Number(state.current)&&(!turn?.isEnabled?.(ch)||turn.turnOrdinal(ch)===ordinal&&turn.actionUseRevision(ch)===revision&&turn.useAvailability(ch,'R').ok!==false);let committed=false;
-      openModal(label,'<div class="dialog-help">Confirm a creature you can see within 30 feet is taking damage. Enter its damage before its own resistances or immunity; your ward absorbs that damage first.</div>'+canonicalNumberStepperHtml('ward-projection-damage',0,0,null,false,'',{label:'Incoming damage',fieldPresentation:{label:"Incoming damage ",native:'wrapped'}}),()=>{
+      openModal(label,canonicalNumberStepperHtml('ward-projection-damage',0,0,null,false,'',{label:'Incoming damage',fieldPresentation:{label:"Incoming damage ",labelFor:true,help:'Confirm a creature you can see within 30 feet is taking damage. Enter its damage before its own resistances or immunity; your ward absorbs that damage first.'}}),()=>{
         if(committed||!current())return false;const damage=Math.max(0,Math.floor(Number(document.getElementById('ward-projection-damage')?.value)||0)),absorbed=Math.min(state.current,damage);if(!damage)return false;
         if(turn?.isEnabled?.(ch)&&turn.recordUse(ch,'R',label)!==true)return false;committed=true;owner.set(ch,profile,state.current-absorbed,state.max);refreshSoon(ch);saveSoon(ch);toast(label+': ward absorbs '+absorbed+'; '+(damage-absorbed)+' damage remains before the creature’s protections.');return true;
       });return true;
@@ -93100,7 +93066,7 @@ const cfg=action.sourceTeleport,actors=W.CharacterActorContext,capture=actors?.c
       const selectedPayment = S(action && action.__sourceActionPaymentMethod);
       if (selectedPayment.indexOf('spell-slot:') === 0) return commit(Number(selectedPayment.split(':')[1]) || 0) || true;
       if (slots.length === 1) return commit(slots[0].level) || true;
-      openModal(label, '<div class="dialog-help">Choose the spell slot to expend for this revival.</div>'+window.SpellEffectOptionDialogs.renderOptionField({id:"source-action-revive-payment",label:"Revival cost",type:"select",options:slots.map(slot=>[S(slot.level),`Level ${S(slot.level)} spell slot (${S(slot.remaining)} remaining)`])},null), () => { const input = document.getElementById('source-action-revive-payment'); return commit(Number(input && input.value) || 0); },{saveLabel:'Revive'});
+      openModal(label, window.SpellEffectOptionDialogs.renderOptionField({id:"source-action-revive-payment",label:"Revival cost",type:"select",options:slots.map(slot=>[S(slot.level),`Level ${S(slot.level)} spell slot (${S(slot.remaining)} remaining)`])},null,{help:"Choose the spell slot to expend for this revival."}), () => { const input = document.getElementById('source-action-revive-payment'); return commit(Number(input && input.value) || 0); },{saveLabel:'Revive'});
       return true;
     }
     const formReplacementEffect = actionEffects.find(e => /form\s*replacement/i.test(S(e && (e.type || e.kind))));
@@ -94039,9 +94005,8 @@ const cfg=action.sourceTeleport,actors=W.CharacterActorContext,capture=actors?.c
     const options=opts||{},ability=S(effect&&effect.ability||options.ability||'DEX').toUpperCase(),dc=Math.max(0,Number(effect&&effect.dc||options.dc)||0),target=S(options.target||effect&&effect.target||'Target'),trackable=options.trackable!==undefined?options.trackable===true:externalSaveTrackable(effect),mode=S(options.mode||'initial');
     const saveDialogOwner=W.CanonicalSavingThrowDialogLifecycle;
     const detail=saveDialogOwner&&typeof saveDialogOwner.detail==='function'?saveDialogOwner.detail(effect,Object.assign({},options,{target,ability,dc,trackable,mode})):target+': DC '+dc+' '+ability+' saving throw.';
-    if(options.composeConsequences===true&&saveDialogOwner&&typeof saveDialogOwner.prompt==='function')return saveDialogOwner.prompt(effect,{target,ability,dc,trackable,mode,detail,label:options.label,onResolve:options.onResolve,onCancel:options.onCancel,afterClose:options.afterClose});
-    const confirm=typeof _confirmModal==='function'?_confirmModal:(typeof W._confirmModal==='function'?W._confirmModal:null);if(!confirm)return false;
-    confirm(effect&&effect.name||options.label||'Saving Throw',detail,failed=>{if(typeof options.onResolve==='function')options.onResolve(!failed);},{okLabel:'Fail',cancelLabel:'Save',danger:true,stackAboveDiceRoller:true,preserveParentModal:true});return true;
+    const onResolve=options.composeConsequences===true?options.onResolve:(passed,done)=>{try{return typeof options.onResolve==='function'?options.onResolve(passed):undefined;}finally{if(typeof done==='function')done();}};
+    return !!saveDialogOwner?.prompt?.(effect,{target,ability,dc,trackable,mode,detail,label:options.label,onResolve,onCancel:options.onCancel,afterClose:options.afterClose});
   }
   function externalSaveTrackingStageGate(grant,row){
     const save=grant?.saveCheck||{},declared=save.stageEffectId!==undefined||save.stageKeys!==undefined;
@@ -94770,7 +94735,8 @@ const cfg=action.sourceTeleport,actors=W.CharacterActorContext,capture=actors?.c
       const owner=W.CanonicalSavingThrowDialogLifecycle,ability=S(save.ability).toUpperCase(),dc=Number(save.dc);
       return !!actors.run(recipient,()=>owner?.promptRoll?.({name:label,ability,dc},{target:targetRef?.scope==='self'?'Self':S(targetRef?.label)||S(recipient.name)||'Target',ability,dc,detail,modifier:typeof saveBonus==='function'?Number(saveBonus(recipient,ability))||0:0,rollOptions:{actorContext:recipientContext,isCurrent:current,effectId,effectAction:action,embedConsequenceDialogs:true},onResolved:result=>{if(!Number.isFinite(Number(result?.total)))return false;const intervention=W.CanonicalRollInterventionRuntime,passed=intervention?.outcomePassed?intervention.outcomePassed(result,dc):Number(result.total)>=dc;return resolve(passed);}}));
     }
-    const confirm=typeof _confirmModal==='function'?_confirmModal:(typeof W._confirmModal==='function'?W._confirmModal:null);if(!confirm)return false;confirm(label,detail,failed=>resolve(!failed),{okLabel:'Fail',cancelLabel:'Save',danger:true,stackAboveDiceRoller:true});return true;
+    const owner=W.CanonicalSavingThrowDialogLifecycle,ability=S(save.ability).toUpperCase(),dc=Number(save.dc);
+    return !!owner?.prompt?.({name:label,ability,dc},{ability,dc,detail,mode:'repeat',onResolve:(passed,done)=>{try{return resolve(passed);}finally{if(typeof done==='function')done();}}});
   }
   function targetTurnRowProfile(row){return A(row&&row.grants).map(grant=>({grant,profile:targetTurnDamageProfile(grant)})).find(entry=>entry.profile)||null;}
   function targetTurnMergeForStore(char,incoming){
@@ -95087,7 +95053,7 @@ const cfg=action.sourceTeleport,actors=W.CharacterActorContext,capture=actors?.c
     const current=()=>(!options?.isCurrent||options.isCurrent())&&currentChar()===store.ch&&effectStoreById(effectId).row===store.row&&S(store.row.applicationId)===applicationId&&S(store.row.targetRef&&store.row.targetRef.key)===targetKey&&JSON.stringify(store.row.charmerRef||null)===relationshipSignature&&sourceActionAppliesToRow(action,store.row,store.ch)&&W.featureActionEligibility?.(store.ch,action,store.row)?.ok!==false&&(!turn||!turn.isEnabled(store.ch)||turn.turnOrdinal(store.ch)===ordinal)&&A(effectStoreById(effectId).inst?.effectActions).some(live=>S(live.id)===S(action.id)&&JSON.stringify(live.endCheck)===signature);
     const skillChoices=A(check.skillChoices).filter(skill=>SKILLS.some(row=>row.name===skill));
     if(skillChoices.length&&!skillChoices.includes(selectedSkill)){
-      openModal(action.label||'Ending check','<div class="dialog-help">'+esc(store.row.targetRef?.label||store.row.targetName||'Self')+' · DC '+Number(check.dc||0)+'. '+esc(check.note||'')+'</div>'+window.SpellEffectOptionDialogs.renderOptionField({id:"ending-check-skill",label:"Escape skill",options:skillChoices.map(S)},null,{native:'wrapped'}),()=>{if(!current())return false;const chosen=document.getElementById('ending-check-skill')?.value;if(!skillChoices.includes(chosen))return false;return W.CharacterActorContext.run(store.ch,()=>{closeModal();return resolveEndCheck(store,action,effectId,chosen);});});return true;
+      openModal(action.label||'Ending check',window.SpellEffectOptionDialogs.renderOptionField({id:"ending-check-skill",label:"Escape skill",options:skillChoices.map(S)},null,{help:S(store.row.targetRef?.label||store.row.targetName||'Self')+' · DC '+Number(check.dc||0)+'. '+S(check.note||'')}),()=>{if(!current())return false;const chosen=document.getElementById('ending-check-skill')?.value;if(!skillChoices.includes(chosen))return false;return W.CharacterActorContext.run(store.ch,()=>{closeModal();return resolveEndCheck(store,action,effectId,chosen);});});return true;
     }
     const finish=success=>{
       if(committed||!current())return false;
@@ -95152,7 +95118,7 @@ const cfg=action.sourceTeleport,actors=W.CharacterActorContext,capture=actors?.c
     if(!token||!candidates.length||typeof openModal!=='function')return false;
     let resolved=false;
     const current=()=>!resolved&&context.isCurrent(token)&&event===W.__lastCanonicalSpellCastEvent&&turn?.actionUseRevision(caster)===revision;
-    openModal(S(event.name||'Spell')+' · recorded effects','<div class="dialog-help">Choose a recorded effect if this casting undoes it. You will confirm the exact effect and table outcome next. Other uses of this spell can be resolved at the table.</div>'+window.SpellEffectOptionDialogs.renderOptionField({id:"spell-ending-target",label:"Recorded effect",options:[['','Select an effect'],...candidates.map((candidate,index)=>[index,S(candidate.name)+(candidates.filter(other=>other.name===candidate.name).length>1?' · '+(index+1):'')])]},null,{native:"bare",labelFor:false}),()=>{
+    openModal(S(event.name||'Spell')+' · recorded effects',window.SpellEffectOptionDialogs.renderOptionField({id:"spell-ending-target",label:"Recorded effect",options:[['','Select an effect'],...candidates.map((candidate,index)=>[index,S(candidate.name)+(candidates.filter(other=>other.name===candidate.name).length>1?' · '+(index+1):'')])]},null,{help:"Choose a recorded effect if this casting undoes it. You will confirm the exact effect and table outcome next. Other uses of this spell can be resolved at the table."}),()=>{
       const value=S(document.getElementById('spell-ending-target')?.value);if(!current()||document.getElementById('spell-ending-target')!==picker||!picker?.isConnected||value==='')return false;
       const candidate=candidates[Number(value)];if(!candidate||!context.isLive(candidate.owner))return false;
       return context.run(candidate.owner,()=>{
@@ -98700,7 +98666,7 @@ const cfg=action.sourceTeleport,actors=W.CharacterActorContext,capture=actors?.c
     let used=false,requested=false,presented=false;
     const current=(complete=true)=>currentChar()===char&&actors.isCurrent(actorContext)&&!used&&JSON.stringify(char.classes||[])===classes&&JSON.stringify(char.feats||[])===feat&&T(char.race)===race&&Math.floor(((Number(char.abilities?.CON)||10)-10)/2)===con&&(!complete||JSON.stringify(hitDieHealingProfileFor(char))===profileSignature)&&JSON.stringify(complete?syncHitDicePoolsV683(char).byDie:char.hitDice?.byDie)===poolSignature&&!!turn?.isEnabled(char)===enabled&&(!enabled||turn.turnOrdinal(char)===ordinal&&turn.actionUseRevision(char)===revision)&&restSourceApplies(char,source)&&JSON.stringify(source.combatHitDieHealing)===rule&&(!complete||restConfiguredSourceRows(char).some(row=>T(row.featureId||row.sourceId)===sourceId&&JSON.stringify(row.combatHitDieHealing)===rule));
     const modal=typeof openModal==='function'?openModal:W.openModal;if(!modal)return false;
-    modal(T(source.name),' <div class="dialog-help">Spend one Hit Die to heal after this Dodge. Add your Constitution modifier; minimum 1 HP.</div>'+window.SpellEffectOptionDialogs.renderOptionField({id:"combat-hit-die-choice",label:"Hit Die ",options:choices.map(([key,pool])=>[key,key+' · '+Number(pool.remaining)+' available'])},null,{native:'wrapped'})+(enabled?'':(window.SpellEffectOptionDialogs.renderOptionField({id:"combat-hit-die-in-combat",type:"checkbox",label:" Dodge taken in combat"},null,{rowClass:"dialog-help"}))),()=>{
+    modal(T(source.name),window.SpellEffectOptionDialogs.renderOptionField({id:"combat-hit-die-choice",label:"Hit Die ",options:choices.map(([key,pool])=>[key,key+' · '+Number(pool.remaining)+' available'])},null,{help:'Spend one Hit Die to heal after this Dodge. Add your Constitution modifier; minimum 1 HP.'})+(enabled?'':(window.SpellEffectOptionDialogs.renderOptionField({id:"combat-hit-die-in-combat",type:"checkbox",label:" Dodge taken in combat"},null,{rowClass:"dialog-help"}))),()=>{
       if(requested||!current()||!enabled&&!D.getElementById('combat-hit-die-in-combat')?.checked)return false;
       const key=T(D.getElementById('combat-hit-die-choice')?.value),pool=syncHitDicePoolsV683(char).byDie[key];if(!choices.some(([choice])=>choice===key)||!pool||pool.remaining<=0)return false;
       const settle=result=>{if(!result||!current())return false;const rolled=Number(result.values?.[0]);if(!Number.isInteger(rolled)||rolled<1||rolled>pool.die)return false;let healing=Math.max(Number(source.combatHitDieHealing.minimum)||1,rolled+con);if(profile.minimum!=null)healing=Math.max(healing,Number(profile.minimum));healing=Math.max(1,Math.floor(healing*Math.max(1,Number(profile.multiplier)||1)));const hp=W.applyHpDeltaWithTempLifecycle?.(char,healing,{source:sourceId,deferCommit:true});if(hp?.blocked)return false;used=true;syncHitDicePoolsV683(char).byDie[key].remaining--;syncHitDicePoolsV683(char);return true;};
@@ -100462,7 +100428,7 @@ const cfg=action.sourceTeleport,actors=W.CharacterActorContext,capture=actors?.c
     featureRows.sort((a,b)=>S(a.name).localeCompare(S(b.name)));
     const spellOpts=[['','— Select spell —'],...names.map(n=>[n,(spellDef(n)?.name||n)+(profileForName(n)?' — options':'')]),...featureRows.map(row=>['__feature__:'+(row.featureId||row.sourceId||''),(row.name??'')+' — feature effect']),['__custom__','Custom / not in list…']];
     const recentCharacter=subject.character||ch,recentChoices=recentEffectChoices(recentCharacter).filter(row=>row.source==='__custom__'||names.includes(row.source)||featureRows.some(feature=>'__feature__:'+S(feature.featureId||feature.sourceId)===row.source));
-    const recentHtml='<section data-recent-effects><label class="canonical-field-heading">RECENT EFFECTS</label><div class="content-stack">'+(recentChoices.length?recentChoices.map((row,index)=>'<button type="button" class="tb-btn selectable-control dialog-choice-button" data-recent-effect-index="'+index+'">'+esc(row.name)+(row.formula?' · '+esc(row.formula):'')+'</button>').join(''):'<span class="dialog-help">Effects you add will appear here.</span>')+'</div></section>';
+    const recentHtml='<section data-recent-effects><label class="canonical-field-heading">RECENT EFFECTS</label><div class="content-stack">'+(recentChoices.length?recentChoices.map((row,index)=>'<button type="button" class="tb-btn selectable-control dialog-choice-button" data-recent-effect-index="'+index+'">'+esc(row.name)+(row.formula?' · '+esc(row.formula):'')+'</button>').join(''):dialogEmptyStateHtml('Effects you add will appear here.'))+'</div></section>';
     const entityName = subject.kind === 'controlledCreature' ? 'this creature' : 'this character';
     const entitySubject = subject.kind === 'controlledCreature' ? 'this controlled creature' : 'this sheet';
     const renderField=W.SpellEffectOptionDialogs.renderOptionField;
@@ -105354,9 +105320,7 @@ function resolveTriggeredItemSavingThrows(bundle,char,rows,results,index,onCompl
     const owner=W.CanonicalSavingThrowOutcomeLifecycle,result=owner&&typeof owner.result==='function'?owner.result(save,passed===true):{ability,dc,passed:passed===true,outcome:passed===true?'successfulSave':'failedSave'},branch=owner&&typeof owner.branch==='function'?owner.branch(save,result,W.activeEffectSplitTables?.targetActor(char,context.targetRef)):A(save[passed===true?'successfulSaveEffects':'failedSaveEffects']).map(C);
     resolveTriggeredItemSaveBranch(bundle,char,row,save,result,branch,branchResult=>{const applied=branchResult&&branchResult.applied||[],tracked=branchResult&&branchResult.tracked||[];results.push({kind:'savingThrow',sourceId:S(row.mechanic&&row.mechanic.sourceId),outcome:result.outcome,ability,dc,applied,tracked});if(context.save!==false){try{if(typeof saveRoster==='function')saveRoster();}catch(_){}}if(context.refresh!==false){try{if(typeof refreshActiveEffectSurfaces==='function')refreshActiveEffectSurfaces(char,{effect:tracked[0]||save,kind:'triggered-item-save-resolved'});}catch(_){}}if(typeof dialogDone==='function')dialogDone();resolveTriggeredItemSavingThrows(bundle,char,list,results,i+1,onComplete);});
   };
-  if(trackingOwner&&typeof trackingOwner.prompt==='function'){trackingOwner.prompt(save,{target:W.activeEffectSplitTables&&context.targetRef?W.activeEffectSplitTables.targetLabel(char,context.targetRef):'Target',mode:'initial',composeConsequences:true,onResolve:finish});return;}
-  const confirm=typeof _confirmModal==='function'?_confirmModal:(typeof W._confirmModal==='function'?W._confirmModal:null);if(!confirm){resolveTriggeredItemSavingThrows(bundle,char,list,results,i+1,onComplete);return;}
-  confirm('Saving Throw',`Single target: DC ${dc} ${ability} saving throw.`,failed=>finish(!failed),{okLabel:'Fail',cancelLabel:'Save',danger:true,stackAboveDiceRoller:true,preserveParentModal:true});
+  trackingOwner.prompt(save,{target:W.activeEffectSplitTables&&context.targetRef?W.activeEffectSplitTables.targetLabel(char,context.targetRef):'Target',mode:'initial',composeConsequences:true,onResolve:finish});
 }
 W._applyTriggeredItemPostDamage=function(bundle,char){
   if(!bundle||bundle._postApplied)return[];bundle._postApplied=true;char=char||currentChar();const results=[],secondaryRolls=[],savingThrows=[],rows=A(bundle.postEffects),context=Object.assign({},bundle.triggerContext||{},bundle.postDamageContext||{});
@@ -106405,7 +106369,7 @@ window.runV813486InventoryLiveConfigAudit = function(){
     const owner=session.owner,missing=initiativeRollers(owner).some(actor=>!initiativeResult(actor)),busy=W.CanonicalDiceRollerStackLifecycle.inlineBusy();
     D.querySelectorAll('[data-initiative-actor]').forEach(row=>{const actor=initiativeActors(owner).find(value=>value.characterId===row.dataset.initiativeActor);if(!actor){row.hidden=true;return;}const total=row.querySelector('[data-initiative-total]');if(total)total.textContent=initiativeResult(actor)?.total??'—';});
     const handsInvalid=session.entering&&!missing&&!busy&&initiativeActors(owner).some(actor=>!handPlan(actor).ok);
-    const done=D.getElementById('modal-save-btn');if(done)done.disabled=missing||busy||handsInvalid;
+    const done=D.getElementById('modal-save-btn');setCanonicalModalPrimaryAction(done,{disabled:missing||busy||handsInvalid});
     const help=D.getElementById('turn-entry-prerequisite');
     if(help){
       const message=busy?'Wait for the initiative rolls to finish.':missing?'Roll initiative before entering Turn Mode.':handsInvalid?'Choose valid starting hands before entering Turn Mode.':'';
@@ -106627,7 +106591,7 @@ window.runV813486InventoryLiveConfigAudit = function(){
     const placement=dialog.leaving?{ok:true}:dialog.untracked?{ok:selected.length===1,stow:true}:choices.find(choice=>choice.value===dialog.destination)?.placement||pickupPlacement(c,selected,''),originOK=pickupOriginsConfirmed(c,selected),fits=available&&placement.ok&&originOK;
     const message=D.getElementById('turn-pickup-message');if(message){message.textContent=!originOK?'Confirm that you can reach the space where this item was left.':!available?'No Interaction or Action is available.':!placement.ok?placement.reason:(placement.stow?'Stow':placement.hand==='main'?'Main hand':'Off hand')+' · '+selected[0].item.name;message.style.color=fits?'':'var(--red-bright)';}
     const roll=D.getElementById('turn-pickup-recovery');if(roll){roll.disabled=!pending.length;roll.textContent=pending.length?'Roll Recovery · '+pending.length+'d10':'Roll Recovery';}
-    const button=D.getElementById('modal-save-btn');if(button){button.disabled=!!pending.length||selected.some(row=>!groundItemRecoverable(row))||!dialog.leaving&&!fits;button.textContent=dialog.leaving?(selected.length?'Pick Up & Leave':'Leave Turn Mode'):placement.stow?'Pick Up & Stow':'Pick Up';}return fits&&!pending.length;
+    const button=D.getElementById('modal-save-btn');setCanonicalModalPrimaryAction(button,{disabled:!!pending.length||selected.some(row=>!groundItemRecoverable(row))||!dialog.leaving&&!fits,label:dialog.leaving?(selected.length?'Pick Up & Leave':'Leave Turn Mode'):placement.stow?'Pick Up & Stow':'Pick Up'});return fits&&!pending.length;
   }
   function selectPickupItems(selected){if(!pickupCurrent(pickupDialog,true))return false;D.querySelectorAll('#modal-body [data-ground-item]').forEach(input=>{input.checked=!input.disabled&&!!selected;});return updatePickup();}
   function rollPickupAmmunition(){
@@ -106724,7 +106688,7 @@ window.runV813486InventoryLiveConfigAudit = function(){
       message.textContent=!plan.ok?plan.reason:draft.setup?'Starting equipment uses no actions.':changes.length?changes.join('; '):'No equipment changes.';
       message.style.color=plan.ok?'':'var(--red-bright)';
     }
-    if(button&&initiativeSession?.owner!==controller(c))button.disabled=!plan.ok;const session=initiativeSession?.owner===controller(c)?initiativeSession:null;if(session)updateInitiative(session);return plan.ok;
+    if(initiativeSession?.owner!==controller(c))setCanonicalModalPrimaryAction(button,{disabled:!plan.ok});const session=initiativeSession?.owner===controller(c)?initiativeSession:null;if(session)updateInitiative(session);return plan.ok;
   }
   function changeHand(hand,token){
     const c=ch(),s=state(c);if(!active(c)||!['main','off'].includes(hand)||!handDrafts.get(c)||handDrafts.get(c).char!==c||!s.wieldSetupPending&&s.phase!=='active')return false;
@@ -106967,7 +106931,7 @@ window.runV813486InventoryLiveConfigAudit = function(){
         const before=Number(store.row.effectPool?.current);budgetPending=true;
         const apply=()=>{if(damageSettled||!current()||Number(store.row.effectPool?.current)!==before)return false;const amount=Math.max(0,Math.floor(Number(document.getElementById('effect-damage-budget-dealt')?.value)||0));if(!commit(amount))return false;budgetPending=false;settleDamage(Object.assign({},payload,{damageDealt:amount}));return true;};
         if(typeof W.openModal!=='function'){budgetPending=false;return;}
-        W.openModal(action.label+' — Damage Dealt','<div class="dialog-help">Confirm the damage actually dealt after the target’s resistance, immunity, vulnerability and other damage adjustments. The source’s remaining damage budget decreases by this amount.</div>'+canonicalNumberStepperHtml('effect-damage-budget-dealt',''+Math.max(0,Math.floor(Number(payload.total)||0))+'','0',null,false,'',{label:'Damage dealt',fieldPresentation:{label:"Damage dealt ",native:'wrapped'}}),apply);return;
+        W.openModal(action.label+' — Damage Dealt',canonicalNumberStepperHtml('effect-damage-budget-dealt',''+Math.max(0,Math.floor(Number(payload.total)||0))+'','0',null,false,'',{label:'Damage dealt',fieldPresentation:{label:"Damage dealt ",labelFor:true,help:'Confirm the damage actually dealt after the target’s resistance, immunity, vulnerability and other damage adjustments. The source’s remaining damage budget decreases by this amount.'}}),apply);return;
       }
       if(!commit())return;settleDamage(payload);
     };
@@ -108130,7 +108094,7 @@ const c=ch(),s=state(c);if(!active(c)||s.phase!=='active'||s.actionUsed&&!extraA
     if(kind==='interaction')groups.push('<div class="control-row--compact type--section-lead">'+window.SpellEffectOptionDialogs.renderOptionField({id:"turn-interaction-custom",type:"text",placeholder:"Other interaction"},undefined,{controlClass:"layout--flex-fill layout--shrinkable",attributes:"maxlength=\"120\" aria-label=\"Other interaction\" oninput=\"this.nextElementSibling.disabled=!this.value.trim()\"",valueAttribute:false})+'<button type="button" class="tb-btn" disabled onclick="window.CombatTurnMode.useInteraction(document.getElementById(\'turn-interaction-custom\').value)">Use</button></div>');
     const features=[],seen=new Set();try{const rows=A(W.resolveCombatActionRows(c));if(typeof W.resolveFeatureRenderRows==='function')rows.push(...A(W.resolveFeatureRenderRows(c)));rows.forEach(row=>{const feature=row&&row.feature||row,key=S(feature&&feature.featureId||row&&row.key);if(!feature||feature.sourceType==='combat'||seen.has(key))return;seen.add(key);const candidates=A(row&&row.actions).length?A(row.actions):W.FeatureActionSourceModel&&W.FeatureActionSourceModel.rows?A(W.FeatureActionSourceModel.rows(c,feature)):[];const actions=candidates.filter(action=>{const source=W.FeatureActionEconomyModel&&W.FeatureActionEconomyModel.sourceFor?W.FeatureActionEconomyModel.sourceFor(action,feature):action.actionEconomy||action.activation;const raw=S(source).toUpperCase();return wanted==='A'?raw==='A'||raw==='ACTION':wanted==='BA'?raw==='BA'||raw==='BONUS ACTION':wanted==='R'?raw==='R'||raw==='REACTION':raw==='F'||raw==='FREE'||raw==='FREE ACTION'||raw==='INTERACTION'||raw==='OBJECT INTERACTION';});if(actions.length&&typeof W.renderCanonicalFeatureCard==='function')features.push(W.renderCanonicalFeatureCard(Object.assign({},row,{feature,actions}),c,'feature'));});}catch(e){console.warn('Turn feature options failed',e);}if(features.length)groups.push('<div class="turn-mode-options-heading type--heading">SOURCE OPTIONS</div>',...features);
     const spells=[];if(kind==='action'||kind==='bonus'||kind==='reaction')try{const byLevel=typeof W.resolveSpellRenderRows==='function'?W.resolveSpellRenderRows(c):resolveSpellRenderRows(c);Object.values(byLevel||{}).flat().forEach(sp=>{const economy=S(sp&&sp.actionEconomy).toUpperCase();if((kind==='action'&&['A','ACTION'].includes(economy))||(kind==='bonus'&&['BA','BONUS ACTION','BONUS_ACTION'].includes(economy))||(kind==='reaction'&&['R','REACTION'].includes(economy)))spells.push(W.renderCanonicalSpellCard(sp,c));});}catch(e){console.warn('Turn spell options failed',e);}if(spells.length)groups.push('<div class="turn-mode-options-heading type--heading">SPELLS</div>',...spells);
-    return groups.length?groups.join(''):'<div class="dialog-help">No options available.</div>';
+    return groups.length?groups.join(''):dialogEmptyStateHtml('No options available.');
   }
   function attackSequenceOptions(c,sequence){
     const {source,config}=sequence,healing=W.FeatureActionSourceModel?.sequenceHealingSource?.(c,config.kind);
@@ -108432,7 +108396,7 @@ Object.assign(window.ControlledCreatureLifecycle,(()=>{
 
 </script>
 <script id="canonical-area-effect-preview-v1">
-const AREA_GRID_HTML="<div class=\"metadata-summary dialog-help type--supporting\" id=\"area-summary\"></div>\n<div class=\"control-options\" id=\"secondaryAreaFields\" hidden></div>\n\n<div class=\"layout\">\n<aside class=\"controls\" aria-label=\"Area controls\">\n<div class=\"section\"><div class=\"shapes\" id=\"shapes\"></div></div>\n<div class=\"control-options\"><div class=\"section form-row\" id=\"sandbox-area-fields\"><label for=\"area-count\" class=\"canonical-field-heading type--label\">Areas / panels</label><input class=\"canonical-control canonical-control--number\" id=\"area-count\" type=\"number\" min=\"1\" max=\"50\" value=\"1\"><label for=\"area-height\" class=\"canonical-field-heading type--label\">Height (ft, display only)</label><input class=\"canonical-control canonical-control--number\" id=\"area-height\" type=\"number\" min=\"0\" value=\"0\"></div>\n<div class=\"section form-row\"><div class=\"row\"><label id=\"sizeLabel\" for=\"size\" class=\"canonical-field-heading type--label\">Radius</label><div class=\"size-value\"><span id=\"sizeValue\">20</span> <small>ft.</small></div></div><div class=\"direction-row size-row\"><button type=\"button\" class=\"tb-btn compact-action-btn\" id=\"sizeDown\" aria-label=\"Decrease distance by 5 feet\">\u22125 ft</button><input class=\"canonical-control canonical-control--range\" id=\"size\" type=\"range\" min=\"5\" max=\"120\" step=\"5\" value=\"20\" aria-label=\"Area size in feet\"><button type=\"button\" class=\"tb-btn compact-action-btn\" id=\"sizeUp\" aria-label=\"Increase distance by 5 feet\">+5 ft</button></div><div class=\"field form-row\" id=\"widthField\"><label for=\"width\" class=\"canonical-field-heading type--label\">Line width</label><select class=\"canonical-control canonical-control--select\" id=\"width\"><option value=\"5\">5 feet</option><option value=\"10\">10 feet</option><option value=\"15\">15 feet</option><option value=\"20\">20 feet</option></select></div></div>\n<div class=\"section\"><div class=\"field form-row\" id=\"directionField\"><div class=\"direction-row angle-row\"><label for=\"direction\" class=\"canonical-field-heading type--label\">Angle</label><button type=\"button\" class=\"tb-btn compact-action-btn\" id=\"rotateLeft\" aria-label=\"Rotate counterclockwise 15 degrees\" title=\"\u221215\u00b0\">\u221215\u00b0</button><input class=\"canonical-control canonical-control--range\" id=\"direction\" type=\"range\" min=\"0\" max=\"360\" step=\"1\" value=\"90\" aria-label=\"Angle\"><button type=\"button\" class=\"tb-btn compact-action-btn\" id=\"rotateRight\" aria-label=\"Rotate clockwise 15 degrees\" title=\"+15\u00b0\">+15\u00b0</button><output id=\"angleValue\" for=\"direction\" class=\"angle-value\">90\u00b0</output></div></div><label class=\"check canonical-field-checkbox\"><input class=\"canonical-control canonical-control--check\" id=\"chooseOrigin\" type=\"checkbox\">Choose origin</label></div>\n\n</div></aside>\n<main class=\"main\">\n<section class=\"creature-tools\" aria-label=\"Creature tokens\"><div class=\"creature-toolbar\"><div class=\"creature-size creature-size--sizes form-row\"><label id=\"creatureSizeLabel\" class=\"canonical-field-heading type--label\">Creature size</label><div class=\"creature-template-list\" id=\"creatureSize\" role=\"group\" aria-labelledby=\"creatureSizeLabel\"></div></div><div class=\"creature-size creature-size--sides form-row\"><label id=\"creatureSideLabel\" class=\"canonical-field-heading type--label\">Type</label><div class=\"single-choice-buttons\" data-choice-orientation=\"vertical\" id=\"creatureSide\" role=\"group\" aria-labelledby=\"creatureSideLabel\"></div></div></div></section>\n<div class=\"boards single\" id=\"boards\"></div>\n\n\n\n</main></div>\n<div id=\"dragPreview\" class=\"drag-preview hidden\" aria-hidden=\"true\" inert><div id=\"dragPreviewMap\"></div><div id=\"dragPreviewLabel\" class=\"drag-preview-label\">Drop target</div></div>";
+const AREA_GRID_HTML="<div class=\"metadata-summary dialog-help\" id=\"area-summary\"></div>\n<div class=\"control-options\" id=\"secondaryAreaFields\" hidden></div>\n\n<div class=\"layout\">\n<aside class=\"controls\" aria-label=\"Area controls\">\n<div class=\"section\"><div class=\"shapes\" id=\"shapes\"></div></div>\n<div class=\"control-options\"><div class=\"section form-row\" id=\"sandbox-area-fields\"><label for=\"area-count\" class=\"canonical-field-heading type--label\">Areas / panels</label><input class=\"canonical-control canonical-control--number\" id=\"area-count\" type=\"number\" min=\"1\" max=\"50\" value=\"1\"><label for=\"area-height\" class=\"canonical-field-heading type--label\">Height (ft, display only)</label><input class=\"canonical-control canonical-control--number\" id=\"area-height\" type=\"number\" min=\"0\" value=\"0\"></div>\n<div class=\"section form-row\"><div class=\"row\"><label id=\"sizeLabel\" for=\"size\" class=\"canonical-field-heading type--label\">Radius</label><div class=\"size-value\"><span id=\"sizeValue\">20</span> <small>ft.</small></div></div><div class=\"direction-row size-row\"><button type=\"button\" class=\"tb-btn compact-action-btn\" id=\"sizeDown\" aria-label=\"Decrease distance by 5 feet\">\u22125 ft</button><input class=\"canonical-control canonical-control--range\" id=\"size\" type=\"range\" min=\"5\" max=\"120\" step=\"5\" value=\"20\" aria-label=\"Area size in feet\"><button type=\"button\" class=\"tb-btn compact-action-btn\" id=\"sizeUp\" aria-label=\"Increase distance by 5 feet\">+5 ft</button></div><div class=\"field form-row\" id=\"widthField\"><label for=\"width\" class=\"canonical-field-heading type--label\">Line width</label><select class=\"canonical-control canonical-control--select\" id=\"width\"><option value=\"5\">5 feet</option><option value=\"10\">10 feet</option><option value=\"15\">15 feet</option><option value=\"20\">20 feet</option></select></div></div>\n<div class=\"section\"><div class=\"field form-row\" id=\"directionField\"><div class=\"direction-row angle-row\"><label for=\"direction\" class=\"canonical-field-heading type--label\">Angle</label><button type=\"button\" class=\"tb-btn compact-action-btn\" id=\"rotateLeft\" aria-label=\"Rotate counterclockwise 15 degrees\" title=\"\u221215\u00b0\">\u221215\u00b0</button><input class=\"canonical-control canonical-control--range\" id=\"direction\" type=\"range\" min=\"0\" max=\"360\" step=\"1\" value=\"90\" aria-label=\"Angle\"><button type=\"button\" class=\"tb-btn compact-action-btn\" id=\"rotateRight\" aria-label=\"Rotate clockwise 15 degrees\" title=\"+15\u00b0\">+15\u00b0</button><output id=\"angleValue\" for=\"direction\" class=\"angle-value\">90\u00b0</output></div></div><label class=\"check canonical-field-checkbox\"><input class=\"canonical-control canonical-control--check\" id=\"chooseOrigin\" type=\"checkbox\">Choose origin</label></div>\n\n</div></aside>\n<main class=\"main\">\n<section class=\"creature-tools\" aria-label=\"Creature tokens\"><div class=\"creature-toolbar\"><div class=\"creature-size creature-size--sizes form-row\"><label id=\"creatureSizeLabel\" class=\"canonical-field-heading type--label\">Creature size</label><div class=\"creature-template-list\" id=\"creatureSize\" role=\"group\" aria-labelledby=\"creatureSizeLabel\"></div></div><div class=\"creature-size creature-size--sides form-row\"><label id=\"creatureSideLabel\" class=\"canonical-field-heading type--label\">Type</label><div class=\"single-choice-buttons\" data-choice-orientation=\"vertical\" id=\"creatureSide\" role=\"group\" aria-labelledby=\"creatureSideLabel\"></div></div></div></section>\n<div class=\"boards single\" id=\"boards\"></div>\n\n\n\n</main></div>\n<div id=\"dragPreview\" class=\"drag-preview hidden\" aria-hidden=\"true\" inert><div id=\"dragPreviewMap\"></div><div id=\"dragPreviewLabel\" class=\"drag-preview-label\">Drop target</div></div>";
 function mountAreaGrid(root){
 root.innerHTML=AREA_GRID_HTML;
 root.querySelectorAll('input,select,textarea').forEach(control=>window.CanonicalControls.wireFieldControl(control));
@@ -110890,7 +110854,7 @@ options=options&&typeof options==='object'?options:{};
     const nativeHtml=snapshots.map(({row},index)=>'<div class="dialog-section--panel"><strong>'+E(row.entry?.label||row.entry?.name||row.entry?.reason||'Native turn task')+'</strong><div class="dialog-help">'+E(label(M.participant(row.participantId))||'Creature')+' · '+E(row.phase)+' of turn</div><div class="form-btn-row"><button type="button" class="tb-btn" data-dm-native-resolve="'+index+'">Resolve turn tasks</button><button type="button" class="tb-btn" data-dm-native-skip="'+index+'">Skip occurrence</button>'+(owner?.canDeferNative?.(row)?.ok?'<button type="button" class="tb-btn" data-dm-native-defer="'+index+'">Defer</button>':'')+'</div></div>').join('');
     const deferredHtml=deferred.map(({row},index)=>'<div class="dialog-section--panel" data-dm-deferred-recharge-row><strong>'+E(row.label||'Native recharge')+'</strong><div class="dialog-help">'+E(label(M.participant(row.participantId))||'Original creature')+' · Original start of turn '+E(row.ordinal)+' · '+E(row.status)+'</div>'+(row.reason?'<div class="dialog-help">'+E(row.reason)+'</div>':'')+(row.status==='deferred'?'<div class="form-btn-row"><button type="button" class="tb-btn" data-dm-deferred-recharge-resolve="'+index+'"'+(row.resolvable?'':' disabled')+'>Resolve original recharge</button><button type="button" class="tb-btn" data-dm-deferred-recharge-skip="'+index+'">Skip original occurrence</button></div>':'')+'</div>').join('');
     const rechargeOnly=!tasks.length&&(native.length||deferred.length)&&native.every(row=>row.entry?.featureId&&S(row.entry.triggerKey).startsWith('feature-pool-recharge|'));
-    const body='<div data-modal-actions="owned" data-dm-task-dialog>'+(rechargeOnly?'':'<div class="dialog-help">Resolve native turn tasks through the creature’s own rules. Deferred tasks retain their original source, recipient and occurrence. Skipping affects this occurrence only.</div>')+nativeHtml+deferredHtml+(tasks.length?tasks.slice().reverse().map(taskRow).join(''):native.length||retained.length?'':'<div class="dialog-help">No encounter tasks.</div>')+'</div>';openModal('Encounter tasks',body,null);
+    const body='<div data-modal-actions="owned" data-dm-task-dialog>'+(rechargeOnly?'':'<div class="dialog-help">Resolve native turn tasks through the creature’s own rules. Deferred tasks retain their original source, recipient and occurrence. Skipping affects this occurrence only.</div>')+nativeHtml+deferredHtml+(tasks.length?tasks.slice().reverse().map(taskRow).join(''):native.length||retained.length?'':dialogEmptyStateHtml('No encounter tasks.'))+'</div>';openModal('Encounter tasks',body,null);
     const marker=document.querySelector('[data-dm-task-dialog]'),modalCurrent=()=>!!marker?.isConnected&&document.querySelector('[data-dm-task-dialog]')===marker&&document.getElementById('edit-modal')?.classList.contains('open');
     const exact=snapshot=>{
       if(!modalCurrent()||current()!==e||M.scopeEpoch()!==epoch||!snapshot.actor||W.CharacterActorContext.find(snapshot.row.actorId)!==snapshot.actor||W.DMEncounterSchedule?.activeNativeActorFor?.(snapshot.actor,e)!==snapshot.actor)return false;
@@ -110910,15 +110874,15 @@ options=options&&typeof options==='object'?options:{};
       document.querySelector('[data-dm-deferred-recharge-skip="'+index+'"]')?.addEventListener('click',()=>{const row=exactDeferred(snapshot);if(!row){W._toast?.('The original recharge changed. Reopen the task list.');return false;}const result=owner.skipDeferredRecharge(row.id);if(!result?.ok){W._toast?.(result?.reason||'The original recharge could not be skipped.');return false;}return openTasks(participantId);});
     });return true;
   }
-  function openEffects(){if(!current())return false;F.refresh();const originals=F.applications(),apps=originals.map(app=>F.applicationView(app)),tickets=new Map(originals.map(app=>[app.id,capture('application',app)])),body='<div data-modal-actions="owned">'+(apps.length?apps.slice().reverse().map(app=>'<div class="dialog-section--panel"><strong>'+E(app.name)+'</strong><div class="dialog-help">Source: '+E(label(M.participant(app.sourceParticipantId))||'Original PC')+' · '+E(app.status)+(app.concentration?' · source concentration':'')+'</div>'+(app.sourceAvailable===false?'<div class="dialog-help">The original source PC is unavailable. Existing recipient effects retain their declared lifetime until explicitly resolved.</div>':'')+app.recipients.map(binding=>'<div>'+E(label(M.participant(binding.participantId))||'Original recipient')+' · '+E(binding.status)+' · '+E(binding.definition.duration||'')+(binding.definition.rollBenefit?' · '+E(binding.definition.rollBenefit.formula):'')+'</div>'+(S(binding.definition.rollBenefit?.description||binding.definition.description)?'<div class="dialog-prose">'+E(binding.definition.rollBenefit?.description||binding.definition.description)+'</div>':'')+A(binding.definition.warnings).map(warning=>'<div class="dialog-help">'+E(warning)+'</div>').join('')).join('')+(app.status==='active'?'<div class="form-btn-row">'+(app.concentration?button('End source concentration','window.DMEncounterEffectsUI.end('+J(app.id)+',&quot;concentration ends&quot;,'+J(tickets.get(app.id))+')'):'')+button('Explicit DM ending / override','window.DMEncounterEffectsUI.endOverride('+J(app.id)+','+J(tickets.get(app.id))+')')+'</div>':'')+'</div>').join(''):'<div class="dialog-help">No PC-origin effect applications yet.</div>')+'</div>';openModal('Encounter effects',body,null);return true;}
+  function openEffects(){if(!current())return false;F.refresh();const originals=F.applications(),apps=originals.map(app=>F.applicationView(app)),tickets=new Map(originals.map(app=>[app.id,capture('application',app)])),body='<div data-modal-actions="owned">'+(apps.length?apps.slice().reverse().map(app=>'<div class="dialog-section--panel"><strong>'+E(app.name)+'</strong><div class="dialog-help">Source: '+E(label(M.participant(app.sourceParticipantId))||'Original PC')+' · '+E(app.status)+(app.concentration?' · source concentration':'')+'</div>'+(app.sourceAvailable===false?'<div class="dialog-help">The original source PC is unavailable. Existing recipient effects retain their declared lifetime until explicitly resolved.</div>':'')+app.recipients.map(binding=>'<div>'+E(label(M.participant(binding.participantId))||'Original recipient')+' · '+E(binding.status)+' · '+E(binding.definition.duration||'')+(binding.definition.rollBenefit?' · '+E(binding.definition.rollBenefit.formula):'')+'</div>'+(S(binding.definition.rollBenefit?.description||binding.definition.description)?'<div class="dialog-prose">'+E(binding.definition.rollBenefit?.description||binding.definition.description)+'</div>':'')+A(binding.definition.warnings).map(warning=>'<div class="dialog-help">'+E(warning)+'</div>').join('')).join('')+(app.status==='active'?'<div class="form-btn-row">'+(app.concentration?button('End source concentration','window.DMEncounterEffectsUI.end('+J(app.id)+',&quot;concentration ends&quot;,'+J(tickets.get(app.id))+')'):'')+button('Explicit DM ending / override','window.DMEncounterEffectsUI.endOverride('+J(app.id)+','+J(tickets.get(app.id))+')')+'</div>':'')+'</div>').join(''):dialogEmptyStateHtml('No PC-origin effect applications yet.'))+'</div>';openModal('Encounter effects',body,null);return true;}
   function saveTask(id,parentTicket){if(parentTicket&&!guard(parentTicket))return false;const task=A(current()?.tasks).find(row=>row.id===id);if(!task)return false;const ticket=capture('task',task);openModal(task.reason||'Saving throw','<div><div class="dialog-prose">'+E(taskContext(task))+' · '+(task.dc?'DC '+task.dc+' '+E(task.ability):E(task.ability||'Save')+' · DC resolved at the table')+'</div><div class="dialog-help">Record the actual Save or Fail outcome. No rolled total or PC HP is required.</div>'+ownedModalActionRowHtml(button('Save','window.DMEncounterEffectsUI.resolve('+J(id)+',true,'+J(ticket)+')','safe')+button('Fail','window.DMEncounterEffectsUI.resolve('+J(id)+',false,'+J(ticket)+')','danger'))+'</div>',null);return true;}
   function resolve(id,passed,ticket){if(!guard(ticket))return false;if(!F.resolveTask(id,{passed})){error();return false;}scopes.delete(ticket);closeModal();return true;}
   function damageTask(id,parentTicket){if(parentTicket&&!guard(parentTicket))return false;const task=A(current()?.tasks).find(row=>row.id===id);if(!task)return false;const ticket=capture('task',task);let input=null;const native=task.native===true,actor=native&&M.actor(M.participant(task.recipientId)),actorCapture=actor&&W.CharacterActorContext.capture(actor),body=actor&&(W.FormReplacementModel?.active?.(actor)||null),sourceBody=actor?.encounterBody;openModal(native?'Recurring damage':'Communicated damage','<div class="dialog-help">'+E(taskContext(task))+'</div><div class="dialog-prose">'+E(task.reason)+' · '+E(task.formula)+' '+E(task.damageType)+'</div><div class="dialog-help">'+(native?'Enter the actual table damage for this exact source occurrence. Use Roll damage in Encounter tasks for native dice, or enter a table result here. Raw damage uses the recipient’s native mitigation once; already-final damage skips it.':'The player manages HP and mitigation. Record the final damage actually communicated; this does not write a PC HP sheet.')+'</div>'+canonicalNumberStepperHtml('dm-task-damage','',0,null,false,'',{label:'Actual damage',fieldPresentation:true})+(native?renderField({id:"dm-task-damage-basis",label:"Amount basis",type:"select",options:[['raw','Raw, mitigation still applies'],['final','Already-final table damage']]})+renderField({id:"dm-task-damage-note",label:"Source outcome / ruling",type:"textarea"},''):''),()=>{if(!guard(ticket)||!fieldCurrent('dm-task-damage',input)||native&&(!W.CharacterActorContext.isCurrent(actorCapture)||M.actor(M.participant(task.recipientId))!==actor||actor.encounterBody!==sourceBody||(W.FormReplacementModel?.active?.(actor)||null)!==body))return false;const raw=S(input?.value);if(!raw)return false;const result=F.resolveTask(id,{damage:Number(raw),...(native?{basis:S(document.getElementById('dm-task-damage-basis')?.value),note:S(document.getElementById('dm-task-damage-note')?.value)}:{})});if(!result){error();return false;}return result===true||!!result.receipt;});input=document.getElementById('dm-task-damage');return true;}
   function checkConcentration(pcId){const p=M.participant(pcId);if(!p?.concentration)return false;const ticket=capture('pc',p),applicationId=p.concentration.applicationId;let input=null;openModal('Check '+label(p)+' concentration','<div class="dialog-prose">'+E(p.concentration.name)+'</div><div class="dialog-help">Use a known DC or a confirmed damage basis. Leave both unknown when the player resolves the check at the table.</div><div class="form-grid2">'+canonicalNumberStepperHtml('dm-concentration-dc','',1,null,false,'',{label:'Known DC',fieldPresentation:true})+canonicalNumberStepperHtml('dm-concentration-damage','',0,null,false,'',{label:'Confirmed damage basis',fieldPresentation:true})+'</div>'+renderField({id:"dm-concentration-reason",label:"Reason",type:"text"},"Concentration check requested by DM"),()=>{if(!guard(ticket)||p.concentration?.applicationId!==applicationId||!fieldCurrent('dm-concentration-dc',input))return false;const dc=S(document.getElementById('dm-concentration-dc')?.value),damage=S(document.getElementById('dm-concentration-damage')?.value),task=F.requestConcentration(pcId,{...(dc?{dc:Number(dc)}:{}),...(damage?{damage:Number(damage)}:{}),reason:S(document.getElementById('dm-concentration-reason')?.value)});if(!task){error();return false;}const taskTicket=capture('task',task);setTimeout(()=>{if(valid(taskTicket))saveTask(task.id,taskTicket);},0);return true;});input=document.getElementById('dm-concentration-dc');return true;}
   function end(id,event,ticket){if(!guard(ticket))return false;if(!F.endApplication(id,event)){error();return false;}openEffects();return true;}
-  function endOverride(id,parentTicket){if(parentTicket&&!guard(parentTicket))return false;const app=F.application(id);if(!app)return false;const ticket=capture('application',app);let input=null;openModal('Explicit DM ending','<div class="dialog-prose">'+E(app.name)+' · Source: '+E(label(M.participant(app.sourceParticipantId))||'Original PC')+'</div><div class="dialog-help">Record the source ruling. Unsupported source-specific consequences must still be resolved at the table.</div>'+renderField({id:"dm-ending-note",label:"Reason",type:"textarea"},''),()=>{if(!guard(ticket)||!fieldCurrent('dm-ending-note',input))return false;const note=S(input?.value);if(!F.endApplication(id,'DM override',{override:true,note})){error();return false;}return true;});input=document.getElementById('dm-ending-note');return true;}
+  function endOverride(id,parentTicket){if(parentTicket&&!guard(parentTicket))return false;const app=F.application(id);if(!app)return false;const ticket=capture('application',app);let input=null;openModal('Explicit DM ending','<div class="dialog-prose">'+E(app.name)+' · Source: '+E(label(M.participant(app.sourceParticipantId))||'Original PC')+'</div>'+renderField({id:"dm-ending-note",label:"Reason",type:"textarea"},'',{help:'Record the source ruling. Unsupported source-specific consequences must still be resolved at the table.'}),()=>{if(!guard(ticket)||!fieldCurrent('dm-ending-note',input))return false;const note=S(input?.value);if(!F.endApplication(id,'DM override',{override:true,note})){error();return false;}return true;});input=document.getElementById('dm-ending-note');return true;}
   function override(id,parentTicket){if(parentTicket&&!guard(parentTicket))return false;const task=A(current()?.tasks).find(task=>task.id===id);if(!task)return false;const ticket=capture('task',task);let input=null;openModal('Override this occurrence','<div class="dialog-help">'+E(taskContext(task))+'</div>'+renderField({id:"dm-task-override",label:"Source ruling or reason",type:"textarea"},''),()=>{if(!guard(ticket)||!fieldCurrent('dm-task-override',input))return false;if(!F.overrideTask(id,S(input?.value))){error();return false;}return true;});input=document.getElementById('dm-task-override');return true;}
-  function advanceTime(){const ticket=capture('encounter',current());let input=null;openModal('Advance encounter time','<div class="dialog-help">Enter actual elapsed game time. No time is assumed to pass while the app is closed.</div>'+canonicalNumberStepperHtml('dm-time-minutes','',0.1,null,false,'',{label:'Minutes elapsed',step:0.1,keepInput:true,fieldPresentation:true}),()=>{if(!guard(ticket)||!fieldCurrent('dm-time-minutes',input))return false;const value=Number(input?.value);if(!F.advanceTime(value/60)){error();return false;}return true;});input=document.getElementById('dm-time-minutes');return true;}
+  function advanceTime(){const ticket=capture('encounter',current());let input=null;openModal('Advance encounter time',canonicalNumberStepperHtml('dm-time-minutes','',0.1,null,false,'',{label:'Minutes elapsed',step:0.1,keepInput:true,fieldPresentation:{help:'Enter actual elapsed game time. No time is assumed to pass while the app is closed.'}}),()=>{if(!guard(ticket)||!fieldCurrent('dm-time-minutes',input))return false;const value=Number(input?.value);if(!F.advanceTime(value/60)){error();return false;}return true;});input=document.getElementById('dm-time-minutes');return true;}
   W.DMEncounterEffectsUI=Object.freeze({panel,toolbar,wire:()=>{},openAdd,openEffects,openTasks,saveTask,resolve,damageTask,checkConcentration,end,endOverride,override,advanceTime,skip:(id,ticket)=>{if(!guard(ticket))return false;if(!F.skipTask(id))error();else openTasks();},defer:(id,ticket)=>{if(!guard(ticket))return false;if(!F.deferTask(id))error();else openTasks();},launchTask:(id,ticket)=>{if(!guard(ticket))return false;if(!F.launchTask(id))error();},completeTask:(id,ticket)=>{if(!guard(ticket))return false;if(!F.completeTask(id))error();else openTasks();}});
 })();
 
@@ -111620,7 +111584,7 @@ options=options&&typeof options==='object'?options:{};
   function copySavedCharacter(){return W.DMEncounterUI?.openAddCharacter?.();}
   function addTemplate(id){if(!prep())return false;const row=A(M().templates()).find(r=>r.id===id);if(!row)return false;return dialog('Add template creatures','<p>'+esc(row.name)+'</p>'+W.canonicalNumberStepperHtml('dm-prep-quantity',1,1,50,false,'',{label:'Quantity',fieldPresentation:true}),()=>okay(M().addTemplate(id,{quantity:Number(D.getElementById('dm-prep-quantity')?.value)})));}
   function exportLibrary(){try{const blob=new Blob([JSON.stringify(M().serialize(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=D.createElement('a');a.href=url;a.download='prototype5-dm-library.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),0);return true;}catch(error){return message(error.message);}}
-  function importLibrary(){return dialog('Import library','<p>This replaces the saved library. Export the current library first if you want to keep it.</p>'+window.SpellEffectOptionDialogs.renderOptionField({id:"dm-prep-import",label:"Library JSON",type:"text"},undefined,{inputType:"file",valueAttribute:false,attributes:"accept=\"application/json,.json\""}),()=>{
+  function importLibrary(){return dialog('Import library',window.SpellEffectOptionDialogs.renderOptionField({id:"dm-prep-import",label:"Library JSON",type:"text"},undefined,{inputType:"file",valueAttribute:false,attributes:"accept=\"application/json,.json\"",help:'This replaces the saved library. Export the current library first if you want to keep it.'}),()=>{
     const field=D.getElementById('dm-prep-import'),file=field?.files?.[0],model=M(),encounter=model.current(),epoch=model.scopeEpoch();if(!file)return message('Choose a library JSON file.');
     file.text().then(text=>{if(!field.isConnected||D.getElementById('dm-prep-import')!==field||!D.getElementById('edit-modal')?.classList.contains('open')||model.current()!==encounter||model.scopeEpoch()!==epoch||!model.isActive())return;const result=model.resume(text);if(okay(result)){W.closeModal();W.renderAll?.();}}).catch(error=>message(error.message));return false;
   });}
@@ -111940,7 +111904,7 @@ options=options&&typeof options==='object'?options:{};
   function openImportEncounter(){
     const M=model();let encounter=M.current(),epoch=M.scopeEpoch(),pending=false;
     const label='Import encounters';
-    return dialog('Import encounter','<p class="dialog-help">Choose one or more encounter JSON files, up to 25 MB each. Each becomes an independent encounter with its creatures, groups, waves and current state. Undo history starts fresh.</p>'+renderField({id:"dm-encounter-file",label:"Encounter JSON files",type:"text"},undefined,{inputType:"file",valueAttribute:false,attributes:'multiple accept=".json,application/json" aria-describedby="dm-encounter-file-status"'})+'<div id="dm-encounter-file-status" class="dialog-help" role="status"></div>',()=>{
+    return dialog('Import encounters',renderField({id:"dm-encounter-file",label:"Encounter JSON files",type:"text"},undefined,{inputType:"file",valueAttribute:false,attributes:'multiple accept=".json,application/json" aria-describedby="dm-encounter-file-status"',help:'Choose one or more encounter JSON files, up to 25 MB each. Files are imported in selection order as new encounters; existing encounters are not replaced. Successful imports remain if a later file fails or you close this dialog. The last successful import opens. Undo history starts fresh.'})+'<div id="dm-encounter-file-status" class="dialog-help" role="status"></div>',()=>{
       if(pending)return false;
       const field=D.getElementById('dm-encounter-file'),files=Array.from(field?.files||[]),status=D.getElementById('dm-encounter-file-status'),button=D.getElementById('modal-save-btn');
       if(!files.length){status.textContent='Choose one or more encounter JSON files.';return false;}
@@ -111950,14 +111914,14 @@ options=options&&typeof options==='object'?options:{};
       if(!current()){status.textContent='The encounter changed. Reopen Import encounter.';return false;}
       pending=true;
       field.disabled=true;
-      if(button){W.CanonicalControls.setDisabledState(button,true);button.textContent='Importing…';}
+      setCanonicalModalPrimaryAction(button,{disabled:true,label:'Importing…'});
       const results=[];
       async function importFiles(){
-        for(const file of files){
+        for(const [index,file] of files.entries()){
           if(!current())return;
           const name=S(file.name)||'Encounter file';
           if(file.size>25*1024*1024){results.push(name+' — Exceeds the 25 MB per-file limit.');continue;}
-          status.textContent=(importedCount?importedCount+' imported. ':'')+'Reading '+name+'… Closing stops the remaining imports.';
+          status.textContent='Reading '+(index+1)+' of '+files.length+': '+name+'… '+(importedCount?importedCount+' imported. ':'')+'Closing stops the remaining imports.';
           let text;
           try{text=await file.text();}catch(error){
             results.push(name+' — Could not read the file'+(error?.message?': '+error.message:'.'));continue;
@@ -111967,7 +111931,7 @@ options=options&&typeof options==='object'?options:{};
           if(!imported){results.push(name+' — '+(M.lastError()||'The encounter could not be imported.'));continue;}
           lastImported=imported;
           importedCount++;
-          results.push(name+' — Imported as '+S(imported.name||'Encounter')+'.');
+          results.push(name+' — Imported as new encounter '+S(imported.name||'Encounter')+'.');
           // The model selects each committed encounter. Only its expected change advances the scope.
           if(!M.isActive()||M.current()!==imported||M.scopeEpoch()!==epoch+1)return;
           encounter=imported;epoch=M.scopeEpoch();revision=encounter.revision;
@@ -111977,14 +111941,14 @@ options=options&&typeof options==='object'?options:{};
         const details='<p>'+summary+'</p><ul>'+results.map(result=>'<li>'+esc(result)+'</li>').join('')+'</ul>';
         if(!lastImported){status.innerHTML=details;return;}
         if(!enter(lastImported.id))return;
-        if(files.length>1)openModal('Encounter import results','<div class="dialog-help" id="dm-encounter-import-results" role="status">'+details+(importedCount<files.length?'<p>To retry, select only the failed files in a new import.</p>':'')+'</div>',null,{closeOnly:true,manageFocus:true});
+        if(files.length>1)openModal('Encounter import results','<div class="dialog-help" role="status">'+details+(importedCount<files.length?'<p>To retry, select only the failed files in a new import.</p>':'')+'</div>',null,{closeOnly:true,manageFocus:true});
       }
-      importFiles().catch(error=>{if(current())status.textContent='Encounter import stopped: '+error.message;}).finally(()=>{
+      importFiles().catch(error=>{if(current())status.textContent='Encounter import stopped after '+importedCount+' of '+files.length+' files: '+error.message;}).finally(()=>{
         pending=false;
         if(!mounted())return;
         if(!current()){status.textContent='The encounter changed. Reopen Import encounter.';return;}
         field.disabled=false;
-        if(button){W.CanonicalControls.setDisabledState(button,false);button.textContent=label;}
+        setCanonicalModalPrimaryAction(button,{disabled:false,label});
       });
       return false;
     },{saveLabel:label});
@@ -112012,7 +111976,7 @@ options=options&&typeof options==='object'?options:{};
       if(actor.companionBinding||M.encounterForActor(actor)||!M.standaloneActorAvailability(actor).ok||W.BuildTestCharacterModel?.isTest?.(actor))continue;
       try{sources.set(actor.characterId,{actor,snapshot:JSON.stringify(M.nativeSnapshot(actor))});}catch(_){}
     }
-    const opened=dialog('Add player character',renderField({id:"dm-pc-name",label:"Character name",type:"text",placeholder:"Player character name"},'',{attributes:"maxlength=\"160\""})+renderField({id:"dm-pc-sheet",label:"Saved character sheet (optional)",type:"select",options:[['','Uses own sheet'],...Array.from(sources.values(),({actor})=>[actor.characterId,actor.name||'Unnamed character'])]})+'<div class="dialog-help">Attach a saved sheet for reference. The player keeps control of their character.</div>'+lateEntryHtml(captured.encounter),()=>{
+    const opened=dialog('Add player character',renderField({id:"dm-pc-name",label:"Character name",type:"text",placeholder:"Player character name"},'',{attributes:"maxlength=\"160\""})+renderField({id:"dm-pc-sheet",label:"Saved character sheet (optional)",type:"select",options:[['','Uses own sheet'],...Array.from(sources.values(),({actor})=>[actor.characterId,actor.name||'Unnamed character'])]},null,{help:"Attach a saved sheet for reference. The player keeps control of their character."})+lateEntryHtml(captured.encounter),()=>{
       const key=S(D.getElementById('dm-pc-sheet')?.value),source=key?sources.get(key):null;
       if(key&&(!source||W.CharacterActorContext.find(key)!==source.actor||M.encounterForActor(source.actor)||JSON.stringify(M.nativeSnapshot(source.actor))!==source.snapshot))return message('The saved character changed. Reopen Add player.');
       const name=S(D.getElementById('dm-pc-name')?.value)||S(source?.actor.name);if(!name)return message('Enter the player character’s name.');
@@ -112189,7 +112153,7 @@ options=options&&typeof options==='object'?options:{};
   function splitSelected(){const selected=model()?.selected();return selected?resultOk(scheduler()?.split(selected.id)):false;}
   function openJoinGroup(){
     const M=model(),encounter=M.current(),selected=M.selected(),seen=new Set(),groups=A(M.participants(encounter)).filter(row=>row.kind==='dm'&&row.id!==selected?.id&&row.groupId&&row.groupId!==selected?.groupId&&!seen.has(row.groupId)&&!!seen.add(row.groupId));if(!selected||!groups.length)return false;
-    return dialog('Join initiative group','<div class="dialog-help">Rejoining keeps used actions, resources and turn eligibility. It grants no extra turn.</div>'+renderField({id:'dm-join-group',type:'select',options:[['','Choose group'],...groups.map(row=>[row.groupId,label(row)+' · '+A(M.participants(encounter)).filter(p=>p.groupId===row.groupId).length+' members'])]}),()=>{
+    return dialog('Join initiative group',renderField({id:'dm-join-group',label:'Initiative group',type:'select',options:[['','Choose group'],...groups.map(row=>[row.groupId,label(row)+' · '+A(M.participants(encounter)).filter(p=>p.groupId===row.groupId).length+' members'])]},null,{help:"Rejoining keeps used actions, resources and turn eligibility. It grants no extra turn."}),()=>{
       if(M.current()!==encounter||M.participant(selected.id)!==selected)return false;return resultOk(scheduler().join(selected.id,S(D.getElementById('dm-join-group')?.value)));
     });
   }
