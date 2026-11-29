@@ -67,7 +67,7 @@ old performance tuning and resolved experimental paths are deliberately omitted.
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
 <meta content="standalone" name="prototype5-build-profile"/>
-<meta name="prototype5-build-version" content="prototype5-v815.661">
+<meta name="prototype5-build-version" content="prototype5-v815.662">
 <meta content="single-file,local-file-compatible,full-catalogue,smoke,storage-diagnostics" name="prototype5-build-capabilities"/>
 <title>prototype5-v815</title>
 
@@ -3002,6 +3002,7 @@ summary{cursor:pointer;}
   gap: 14px;
   align-items: stretch;
   overflow: hidden;
+  height: calc((100dvh / var(--zoom, 1)) - var(--header-h, 80px) - 2 * var(--space-sm) - 4px);
 }
 .sheet-grid.desktop-page-build > .tab-section{
   display: flex;
@@ -9722,7 +9723,7 @@ THE SOFTWARE.
 
 <!-- TOP BAR -->
 <div id="topbar">
-<h1>⚔ PROTOTYPE5 <span class="type--caption">v815.661</span></h1>
+<h1>⚔ PROTOTYPE5 <span class="type--caption">v815.662</span></h1>
 <button id="dm-mode-entry" type="button" class="tb-btn compact-action-btn primary" aria-pressed="false" onclick="return window.DMEncounterModel?.isActive?.() ? window.DMEncounterUI?.exit?.() : window.DMEncounterUI?.enter?.()">DM mode</button>
 <select class="canonical-control--select canonical-control canonical-control--topbar" id="char-select" aria-label="Character" onchange="loadCharacter(this.value)">
 <option value="">— Select Character —</option>
@@ -49845,6 +49846,8 @@ function renderCharacterTab(char,renderOptions={}) {
           ${c.class} Spells
           <span class="type--caption" style="font-weight:normal">Lv ${parseInt(c.level)||1}</span>
         </summary>
+        <button type="button" class="tb-btn compact-action-btn primary type--followup" data-spell-add-class="${_htmlAttr(c.class || c.className || '')}" onclick="return window._openSpellPicker(this.getAttribute('data-spell-add-class') || '', 'spellbook')">${c.class==='Wizard'?'Edit Spellbook':'Change Spells'}</button>
+        ${c.class==='Wizard'?'<button type="button" class="tb-btn compact-action-btn type--followup" data-wizard-prepare onclick="return window._openSpellPicker(\'Wizard\',\'prepared\')">Prepare Spells</button>':''}
         <div class="form-btn-row--inline">
           ${capBadge('CANTRIPS', cantripCount, quota.cantrips, cantripOver)}
           ${c.class==='Wizard'?capBadge('SPELLBOOK',bookCount,null,false):''}
@@ -49853,8 +49856,6 @@ function renderCharacterTab(char,renderOptions={}) {
         </div>
         ${cantripOver || spellOver ? `<div class="type--ink-danger type--sm type--section-lead" >${emojiReplacementIconSvg('warning',true)}Selection exceeds ${c.class} feature allowance.</div>` : ''}
         <div class="spell-selection-wrap form-btn-row--inline type--followup">${items}</div>
-        <button type="button" class="tb-btn compact-action-btn primary type--followup" data-spell-add-class="${_htmlAttr(c.class || c.className || '')}" onclick="return window._openSpellPicker(this.getAttribute('data-spell-add-class') || '', 'spellbook')">${c.class==='Wizard'?'Edit Spellbook':'Change Spells'}</button>
-        ${c.class==='Wizard'?'<button type="button" class="tb-btn compact-action-btn type--followup" data-wizard-prepare onclick="return window._openSpellPicker(\'Wizard\',\'prepared\')">Prepare Spells</button>':''}
       </details>`;
     }).join('');
     if (spellPrune.removed) {
@@ -56551,7 +56552,7 @@ function loadDefaultRoster() {
 const BUILD_TEST_CHARACTER_KEY = 'char-build-test-v814-623';
 const BUILD_TEST_CHARACTER_FLAG = '_runtimeBuildTestCharacter';
 const BuildTestCharacterModel = (() => {
-  const VERSION = 'prototype5-v815.661';
+  const VERSION = 'prototype5-v815.662';
   const PROFILE_LIMITS = Object.freeze({classes:5,featureRows:8,totalClassLevels:20});
   function freezeProfile(value) {
     if (!value || typeof value !== 'object' || Object.isFrozen(value)) return value;
@@ -56559,7 +56560,7 @@ const BuildTestCharacterModel = (() => {
     return Object.freeze(value);
   }
   // Authored review marker: update this profile for the current cases before advancing its name.
-  const RECENT_SAMPLE_PROFILE = freezeProfile({"name":"v815.661 \u00b7 Combat Trigger QA","player":"Build Test","race":"Human","subrace":"","background":"","alignment":"Neutral","classes":[{"class":"Monk","subclass":"","level":2},{"class":"Wizard","subclass":"School of Evocation","level":14},{"class":"Cleric","subclass":"War Domain","level":1}],"abilities":{"STR":10,"DEX":14,"CON":14,"INT":18,"WIS":16,"CHA":10},"hp":{"current":63,"max":63,"temp":0},"spells":[{"spellId":"spell:burning-hands","name":"Burning Hands","castingClass":"Wizard","prepared":true}],"equipment":[{"name":"Dagger","qty":1,"sourceItemId":"equipment:dagger"}],"feats":[],"invocations":[],"featureGrantChoices":{},"startingFeatureResources":[],"startingFeatureStates":[],"spentSpellSlotLevels":[],"readyFeatureIds":[],"featureGroups":{},"coverage":[{"id":"attack-action-followups","featureIds":["c35093f068ff665b7edf1b430be78f66","29c19eb71b190c4b37990d83314691c5"],"equipment":["Dagger"],"instructions":"In Turn Mode take the Attack action with the dagger or an unarmed strike. In Bonus Actions try Flurry of Blows. On another turn try one War Priest attack after taking the Attack action."},{"id":"overchannel-backlash","featureIds":["ad5c3db8062997768fb4a3c3a2ea88a2"],"spells":["Burning Hands"],"castLevels":[1],"instructions":"Cast Burning Hands with Overchannel twice, resolving the first cast before casting again. Resolve Casting Damage is usable while the second cast has pending backlash."}],"purpose":"Verify combat follow-ups and casting backlash through their native triggers.","instructions":"The Combat and Features views reflect when a follow-up can be used. Use the equipped dagger or an unarmed strike for Attack action checks.","featureChoiceIds":{}});
+  const RECENT_SAMPLE_PROFILE = freezeProfile({"name":"v815.662 \u00b7 Combat Trigger QA","player":"Build Test","race":"Human","subrace":"","background":"","alignment":"Neutral","classes":[{"class":"Monk","subclass":"","level":2},{"class":"Wizard","subclass":"School of Evocation","level":14},{"class":"Cleric","subclass":"War Domain","level":1}],"abilities":{"STR":10,"DEX":14,"CON":14,"INT":18,"WIS":16,"CHA":10},"hp":{"current":63,"max":63,"temp":0},"spells":[{"spellId":"spell:burning-hands","name":"Burning Hands","castingClass":"Wizard","prepared":true}],"equipment":[{"name":"Dagger","qty":1,"sourceItemId":"equipment:dagger"}],"feats":[],"invocations":[],"featureGrantChoices":{},"startingFeatureResources":[],"startingFeatureStates":[],"spentSpellSlotLevels":[],"readyFeatureIds":[],"featureGroups":{},"coverage":[{"id":"attack-action-followups","featureIds":["c35093f068ff665b7edf1b430be78f66","29c19eb71b190c4b37990d83314691c5"],"equipment":["Dagger"],"instructions":"In Turn Mode take the Attack action with the dagger or an unarmed strike. In Bonus Actions try Flurry of Blows. On another turn try one War Priest attack after taking the Attack action."},{"id":"overchannel-backlash","featureIds":["ad5c3db8062997768fb4a3c3a2ea88a2"],"spells":["Burning Hands"],"castLevels":[1],"instructions":"Cast Burning Hands with Overchannel twice, resolving the first cast before casting again. Resolve Casting Damage is usable while the second cast has pending backlash."}],"purpose":"Verify combat follow-ups and casting backlash through their native triggers.","instructions":"The Combat and Features views reflect when a follow-up can be used. Use the equipped dagger or an unarmed strike for Attack action checks.","featureChoiceIds":{}});
   const FEATURE_GROUPS = RECENT_SAMPLE_PROFILE.featureGroups;
   const FEATURE_IDS = Object.freeze(Object.values(FEATURE_GROUPS).reduce((all, rows) => all.concat(rows), []));
   const TEST_KEY_PREFIX = 'char-build-test-';
@@ -61136,7 +61137,7 @@ function _hydrateActiveCharacter(char, options) {
 
 })();
 
-const DATA_VERSION = 'prototype5-v815.661';
+const DATA_VERSION = 'prototype5-v815.662';
 
 (function classBuildNumberCleanser(){
   const W = (typeof window !== 'undefined') ? window : null;
